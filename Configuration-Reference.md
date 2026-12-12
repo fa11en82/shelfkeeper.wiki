@@ -37,7 +37,7 @@ libraries:    # one block per ABS library, by its exact name
 | Key | Default | |
 |---|---|---|
 | `schedule` | `["03:00"]` | Daily run times, `HH:MM` in the container's `TZ` |
-| `step_schedules` | none | Steps that run on their own times instead of in the main run, e.g. `{ missing: "05:30", covers: ["01:00", "13:00"] }`. Steps: `metadata folders files collections covers missing search` (intake has `interval_minutes`) |
+| `step_schedules` | `{ folders: manual }` | Per step: times of its own (`"05:30"` or a list), `manual` (only when you start it) or `run` (in the main run). Folders is `manual` unless you set it, e.g. `{ folders: run, missing: "05:30" }`. Steps: `metadata folders files collections covers missing search` (intake has `interval_minutes`) |
 | `run_on_start` | `true` | Also run when the container starts |
 | `dry_run` | `true` in the example | Log what would change, change nothing |
 | `delete_removed_collections` | `true` | Delete collections shelfkeeper created that you remove from the config |
@@ -95,6 +95,8 @@ Maps match case-insensitively. All changes go through the ABS API.
 | `scan_wait_seconds` | `60` | Wait for ABS's scan after moving |
 | `path_map` | none | `ABS path: container path`, when they differ |
 | `filter` | none | Only these books |
+
+Folders runs only on command by default (Jobs > Folders > **Run now**, or `--only folders`); `settings.step_schedules.folders` changes that.
 
 Templates use the [template variables](#template-variables) plus `{series_sequence_padded}` (`1` becomes `01`).
 

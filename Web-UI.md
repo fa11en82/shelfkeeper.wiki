@@ -5,9 +5,9 @@
 **Dashboard**
 - **Status**: what's running now, the last run and its result, the next scheduled run, and whether the config is in dry-run mode.
 - **Needs review**: appears only when intake has a download for you to decide on (see [After the import, and reviews](Intake#after-the-import-and-reviews)).
-- **Run now**: choose steps, a library, and dry run or live, then **Run**. Only one run happens at a time. Starting one while another is running is refused.
+- **Run now**: choose steps, a library, and dry run or live, then **Run**. Steps that run on command only (**folders**, unless you changed it) start unticked: tick them to include them. Only one run happens at a time. Starting one while another is running is refused.
 - **Undo**: **Undo last folder moves** and **Restore original covers**. Both follow the Dry run switch.
-- **Jobs**: every scheduled job: the main run, steps on their own schedule (`step_schedules` below) and the download check. Each shows when it runs, its next and last run, **Run now** and **Pause**. A paused job skips its schedule until you resume it, also after a restart (kept in `config/state/jobs.json`).
+- **Jobs**: every scheduled job: the main run, steps on their own schedule (`step_schedules` below), steps that run on command only (**Folders** by default) and the download check. Each shows when it runs, its next and last run, **Run now** and **Pause** (on-command jobs have only **Run now**). A paused job skips its schedule until you resume it, also after a restart (kept in `config/state/jobs.json`).
 - **Log**: streams live. Untick **Follow** to scroll back. Type in the filter box, or pick **Warnings and errors** or **Errors only**, to show only matching lines; **Search all logs** (or Enter) searches the log files too, back to before the last restart, and **Back to live log** returns.
 
 **Config**: edit `config.yml` in the browser. Ctrl+S saves. A saved config applies on the next run, and schedule changes apply straight away.

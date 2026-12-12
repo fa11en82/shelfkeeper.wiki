@@ -7,7 +7,8 @@ The container normally runs the web UI and the scheduler together (`--web`, the 
 Run these from the folder with `docker-compose.yml`. `run --rm` starts a second, temporary container with the same settings and removes it afterwards.
 
 ```bash
-docker compose run --rm shelfkeeper --run                       # run every step once now
+docker compose run --rm shelfkeeper --run                       # run the main run's steps once now (not folders)
+docker compose run --rm shelfkeeper --run --only folders        # rename folders (on command only by default)
 docker compose run --rm shelfkeeper --run --dry-run             # preview: log only, change nothing
 docker compose run --rm shelfkeeper --run --only intake         # one step; repeat --only for several
 docker compose run --rm shelfkeeper --run --library "Audiobooks"   # one library; repeatable
@@ -20,7 +21,7 @@ docker compose run --rm shelfkeeper --undo-moves                # move back the 
 |---|---|
 | `--run` | Run once and exit |
 | `--dry-run` | Log what would change, change nothing (overrides `dry_run: false` for this run) |
-| `--only STEP` | Only this step: `intake metadata folders files collections covers missing search`. Repeatable |
+| `--only STEP` | Only this step: `intake metadata folders files collections covers missing search`. Repeatable. Without it, a run does the main run's steps: steps with their own times or `manual` (folders, by default) are left out |
 | `--library NAME` | Only this library. Repeatable |
 | `--reset-covers` | Put every cover shelfkeeper changed back to its original. Follows `dry_run` in the config |
 | `--undo-moves` | Reverse the most recent run that moved folders. Repeat to go further back. Follows `dry_run` |
