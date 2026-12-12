@@ -1,0 +1,26 @@
+<!-- GENERATED from docs/ by build_wiki.py: edit docs/GUIDE.md or docs/SETUP.md in the repo, not this page -->
+
+# Troubleshooting
+
+| Log message | Cause and fix |
+|---|---|
+| `config error: ...` | The config has a mistake. **Validate** on the Config tab shows where. |
+| `library 'X' not found in Audiobookshelf (have: ...)` | The name under `libraries:` must match ABS exactly, including capitals. |
+| `Audiobookshelf error: ... HTTP 401` | Wrong or expired `ABS_TOKEN`. |
+| `can't see '...' inside the container` | Folder correction: the library isn't mounted at the path ABS uses. Fix the volume or `folders.path_map`. |
+| `can't move ...: source and target are on different filesystems` | Folder correction only renames within one disk. Change the template so books stay on their disk. |
+| `intake: library folder '...' isn't visible in the container` | Mount the library, or set `intake.library_path`. |
+| `intake: <client> unreachable` / `refused the request (HTTP 401/403 ...)` | Check `client.url` and the API key or username and password. The client's own reason is shown in brackets (SABnzbd: `Hostname verification failed` → see [The download client](Intake#the-download-client)). |
+| `intake: qBittorrent login failed` | Wrong username or password, or too many failed logins (qBittorrent then blocks the address for a while). |
+| `waiting for '...': not in the download folder yet` | The sync hasn't started yet, or `path_map` is wrong: check the path in the log. |
+| `waiting for '...': still syncing (...)` | Normal: it's imported once the sync is complete. |
+| `intake: MAM refused the mam_id session` | Create a new session in MAM (**Preferences → Security**) for the IP shelfkeeper uses. |
+| `intake: MAM has no torrent ...` | The id in the torrent comment wasn't found. Intake still uses Audible and the files. |
+| `can't hardlink into ..., copying instead` | The download and library are on different file systems; `mode: hardlink` copies there. |
+| `WEBUI_PASSWORD is not set` | Anyone on your network can use the web UI. Set it in `.env`. |
+| A web UI action says `a run is in progress` | Wait for the run to finish and try again. |
+| `embed metadata into '...' failed: ... HTTP 403` | `ABS_TOKEN` isn't an admin's API key. ABS only lets admins use its file tools. |
+| `merge m4b: '...': the merged file is ... min long` | The merge lost audio. Play the book, and if it's wrong, put the originals back from ABS's `metadata/cache/items/<id>` folder. |
+| `merge m4b: '...': still running after ... minutes` | Raise `timeout_minutes`. ABS keeps going; the next run checks the book again. |
+| `bulk import: ... that folder is inside the library already` | Scan a folder outside the library. To tidy books that are already in the library, use folder correction. |
+| `notification to <target> failed: HTTP 401/403` | Wrong token or key for that target. `ConnectionError`: the URL isn't reachable from the container. |
