@@ -17,8 +17,9 @@ A token works only on `/api/` and can't create or revoke tokens. A read-only tok
 | Endpoint | What it does |
 |---|---|
 | `GET /api/status` | Version, current and last run, next scheduled run, config state. |
-| `POST /api/run` | Start a run. Body: `only` (list of steps), `library`, `dry_run`; or `action`: `undo_moves` / `reset_covers`. 409 while a run is going. |
+| `POST /api/run` | Start a run. Body: `only` (list of steps), `library`, `dry_run`, `folders` (folders to fix: implies `only: ["folders"]`); or `action`: `undo_moves` / `reset_covers`. 409 while a run is going. |
 | `GET /api/jobs` | Scheduled jobs with next and last run. |
+| `GET /api/folders/no-author` | Book folders straight in the library folder, with no author folder above them (`?library=` for one library). |
 | `POST /api/jobs/<id>/run`, `/pause`, `/resume` | Run a job now, or pause or resume its schedule. Ids: `run`, a step name, `intake`. |
 | `GET /api/state` | History: imports, folder moves, unmatched books, collections, missing books. |
 | `GET /api/logs?after=<seq>` | Recent log lines after a sequence number. |

@@ -95,8 +95,7 @@ Maps match case-insensitively. All changes go through the ABS API.
 | `scan_wait_seconds` | `60` | Wait for ABS's scan after moving |
 | `path_map` | none | `ABS path: container path`, when they differ |
 | `filter` | none | Only these books |
-
-Folders runs only on command by default (Jobs > Folders > **Run now**, or `--only folders`); `settings.step_schedules.folders` changes that.
+| `scope` | `selected` | `selected`: only the folders you point it at (Dashboard **Fix folders**, `--folder PATH`, `folders` in `POST /api/run`). `library`: every book, on command (Folders job, `--only folders`) or on a schedule with `settings.step_schedules.folders` |
 
 Templates use the [template variables](#template-variables) plus `{series_sequence_padded}` (`1` becomes `01`).
 

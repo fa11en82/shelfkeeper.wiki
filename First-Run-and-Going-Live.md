@@ -27,14 +27,7 @@ Repeat until the log shows what you want.
    ```
    Those steps then leave the main run. Intake has its own `interval_minutes`, so it can't be listed.
 
-   Instead of times, a step can be `manual` (it runs only when you start it: **Run now** on its job, or `--only STEP`) or `run` (it stays in the main run). **Folders is `manual` by default**: renaming folders of books already in your library changes paths that other tools (players, backups, scripts) may rely on, so it never happens on a schedule unless you ask for it:
-   ```yaml
-   settings:
-     step_schedules:
-       folders: run              # rename folders in every scheduled run, as before 1.4.0
-       # folders: "05:00"        # or on times of its own
-   ```
-   New downloads that intake files are still put in the right place straight away; only renaming books already in the library waits for you.
+   Instead of times, a step can be `manual` (it runs only when you start it: **Run now** on its job, or `--only STEP`) or `run` (it stays in the main run). **Folders is `manual` by default**, and it only renames the folders you point it at (see [Folder correction](Folder-Correction)). New downloads that intake files are still put in the right place straight away.
 3. To try one live run first, untick **Dry run** on the Dashboard and click **Run**.
 
 Each run goes through the steps in this order: **intake → metadata → folders → files → collections → covers → missing → search**. A step runs only if its section is in the config. Intake also runs on its own every few minutes (see [Intake: importing downloads](Intake)).
