@@ -29,3 +29,4 @@
 - [Undo and recovery](Undo-and-Recovery)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
+- [Licenses](Licenses)

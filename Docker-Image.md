@@ -67,7 +67,7 @@ git clone https://github.com/fa11en82/shelfkeeper.git && cd shelfkeeper
 docker compose up -d --build
 ```
 
-The image is `python:3.12-slim` with shelfkeeper and its few Python dependencies. It needs no ffmpeg: audio work is done by Audiobookshelf's own tools.
+The image is `python:3.12-slim` with shelfkeeper and its few Python dependencies. It needs no ffmpeg: audio work is done by Audiobookshelf's own tools. The libraries and their licenses are listed under [Licenses](Licenses); the image includes mutagen, which is GPL-2.0-or-later.
 
 ## Remote access
 
