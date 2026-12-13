@@ -155,6 +155,7 @@ Templates use the [template variables](#template-variables) plus `{series_sequen
 | `multi_author` | `auto` | `auto` (the library's habit), `combined` (`A, B`) or `first` |
 | `initials` | `auto` | `auto`, `compact` (`J.R.R.`), `spaced` (`J. R. R.`) or `keep` |
 | `nest_series` | `true` | Use an existing `<Author>/<Series>` folder |
+| `folder_name` | `title` | Name of the new book folder: `title` (Audible's title, else the album tag, else the cleaned download name) or `download` (the download's own name). The download itself is never renamed (1.9.6) |
 | `audible_region` | `us` | `us uk ca au de fr it es jp in`, or `null` to turn Audible off |
 | `mam` | | Removed in 1.6.0 (MyAnonamouse's rule 1.7 doesn't allow tools written with AI help); a config that still has it is refused |
 | `replace` | `: → ꞉`, `? * < > \| → _`, `" → '`, `\ / → -` | Characters not allowed in folder names |
