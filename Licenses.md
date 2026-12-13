@@ -10,7 +10,7 @@ shelfkeeper uses these libraries, each under its own license. They aren't part o
 
 | Library | Used for | License |
 |---|---|---|
-| [requests](https://github.com/psf/requests) | talking to ABS, download clients, Audible, Prowlarr | Apache-2.0 |
+| [requests](https://github.com/psf/requests) | talking to ABS, download clients, Audible, Hardcover, Open Library | Apache-2.0 |
 | [PyYAML](https://github.com/yaml/pyyaml) | reading `config.yml` | MIT |
 | [Pillow](https://github.com/python-pillow/Pillow) | drawing overlays on covers | MIT-CMU |
 | [Flask](https://github.com/pallets/flask) | the web UI | BSD-3-Clause |

@@ -31,9 +31,6 @@ A token works only on `/api/` and can't create or revoke tokens. A read-only tok
 | `POST /api/intake/resolve` | Settle a download that needs review: `{"hash": ..., "action": "keep" / "retry" / "ignore"}`. |
 | `GET /api/import`, `POST /api/import/scan`, `POST /api/import/run` | Bulk import: the last scan, scan `{"library", "path"}`, import `{"ids", "mode", "dry_run"}`. |
 | `POST /api/notify/test` | Send a test message to every notification target. |
-| `POST /api/prowlarr/test` | Check the Prowlarr connection; lists its indexers. |
-| `POST /api/prowlarr/search` | Search Prowlarr for a book: `{"library", "book": {"title", "authors", "asin", "series", "sequence"}, "query"}` (query optional). Returns scored `results` and a `search_id`. |
-| `POST /api/prowlarr/grab` | Send one result to intake's client: `{"search_id", "guid"}`. Searches are kept for an hour. |
 | `GET /api/wanted` | The wanted list. |
 | `POST /api/wanted` | Add a book: `{"library", "book": {"title", "authors", "asin", "series", "sequence", "release_date"}}`. |
-| `POST /api/wanted/skip`, `/unskip`, `/remove`, `/search` | Change one entry: `{"library", "key"}` (`key` from `GET /api/wanted`). `search` searches it on the next search step. |
+| `POST /api/wanted/skip`, `/unskip`, `/remove` | Change one entry: `{"library", "key"}` (`key` from `GET /api/wanted`). |

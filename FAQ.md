@@ -28,7 +28,7 @@ Yes. Intake waits until a sync tool such as Syncthing has copied a download comp
 Audible names it too differently for shelfkeeper to be sure, or no book of it has an ASIN. Rename the series in ABS to Audible's name, match the books ([Metadata](Metadata)), or watch the series by its Audible link. See [Missing books](Missing-Books).
 
 **Can it download books automatically?**
-With Prowlarr connected and `auto_grab: true`, yes: wanted books, missing books and new books of watched series and authors are searched on a schedule and the best release is sent to your download client. Leave `auto_grab` off at first and look at the scores on the **Wanted** tab. See [Prowlarr and the wanted list](Prowlarr-and-Wanted-List).
+No, not since 1.7.0. shelfkeeper was written with AI help, and some private trackers (MyAnonamouse's rule 1.7, for one) forbid AI-written tools from touching their sites, even through Prowlarr, on pain of a permanent ban. So Prowlarr search and grabbing were removed, and shelfkeeper never contacts indexers or trackers or adds downloads to your client. It keeps a wanted list and watches series and authors for you; get the books however you like, and intake files whatever lands in its category. See [Why Prowlarr search was removed](Wanted-List#why-prowlarr-search-was-removed-170).
 
 **Something went wrong. Where do I look?**
 The **Log** on the Dashboard (filter it to errors), or `config/logs/shelfkeeper.log`. Most messages are explained in [Troubleshooting](Troubleshooting). If that doesn't help, [open an issue](https://github.com/fa11en82/shelfkeeper/issues) with the log lines (remove any tokens or addresses first).

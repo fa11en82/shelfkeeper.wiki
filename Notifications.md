@@ -11,9 +11,8 @@ shelfkeeper can tell you when something happens. Add targets under `settings:`; 
 | `error` | A run, or the intake check, logged an error. The message holds the first 10 error lines. A config that stops loading is reported too, to the targets of the last config that worked. |
 | `run` | A run finished, with how long it took and its result. Not sent for the 10-minute intake check. |
 | `missing` | A book you don't have appeared in one of your series (see [Missing books in your series](Missing-Books)). Not sent for what the first check finds. |
-| `grab` | A release was sent to the download client from a Prowlarr search (see [Prowlarr: search and download missing books](Prowlarr-and-Wanted-List)). |
 
-Without `events:`, a target gets `import`, `review`, `error`, `missing` and `grab`. Dry runs send nothing.
+Without `events:`, a target gets `import`, `review`, `error` and `missing`. (`grab` was for Prowlarr grabs, removed in 1.7.0; it's accepted and ignored.) Dry runs send nothing.
 
 ```yaml
 settings:

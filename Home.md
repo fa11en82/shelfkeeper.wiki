@@ -33,9 +33,9 @@ Each feature runs only when its section is in the config, so you can start with 
 | [Folder correction](Folder-Correction) | Renames book folders into one layout, `Author/Series/01 - Title` by default; books it can't file without you wait in `_unorganized`; every move can be undone | Library mounted |
 | [Audio files](Audio-Files) | Merges multi-file books into one m4b with chapters, and writes the library's metadata into the files' tags | Admin API key |
 | [Missing books](Missing-Books) | Lists the books of your series you don't have yet, from Audible's catalog, and tells you when a new one appears | ABS only |
-| [Prowlarr search and the wanted list](Prowlarr-and-Wanted-List) | Searches your indexers for wanted books, scores the results, and sends the one you pick (or the best one) to your download client | Prowlarr, intake |
+| [The wanted list](Wanted-List) | Books you want, marked once they're in the library. shelfkeeper doesn't search or download ([why](Wanted-List#why-prowlarr-search-was-removed-170)) | ABS only |
 | [Watching series and authors](Watching-Series-and-Authors) | New books of the series and authors you follow go on the wanted list automatically | Missing books / wanted list |
-| [Notifications](Notifications) | Discord, ntfy, Pushover, Apprise or your own webhook, for imports, reviews, errors, finished runs, new books and grabs | A target |
+| [Notifications](Notifications) | Discord, ntfy, Pushover, Apprise or your own webhook, for imports, reviews, errors, finished runs and new books | A target |
 | [API for scripts](API) | Everything the web UI does, over a small JSON API with tokens | |
 
 ## How it stays safe

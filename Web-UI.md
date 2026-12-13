@@ -17,7 +17,7 @@
 
 **Import**: bulk import from a folder (see [Bulk import](Bulk-Import)).
 
-**Wanted**: the books you want, from missing books, watched series and authors, or added by hand, with their last search and best result, and **Search**, **Skip** and **Remove** (see [The wanted list and the search step](Prowlarr-and-Wanted-List#the-wanted-list-and-the-search-step)).
+**Wanted**: the books you want, from missing books, watched series and authors, or added by hand, when each was added, and **Skip** and **Remove** (see [The wanted list and watching series and authors](Wanted-List)).
 
 **History**
 - Counters for collections, covers, matches, folder moves and imported downloads.
@@ -25,8 +25,7 @@
 - **Folder moves**: every move, from → to.
 - **No match found**: books no metadata provider matched.
 - **Managed collections**: collections shelfkeeper created or adopted.
-- **Missing from your series**: the books you don't have yet, with **Search** and **Want** (see [Missing books in your series](Missing-Books) and [Prowlarr: search and download missing books](Prowlarr-and-Wanted-List)).
-- **Sent to download (Prowlarr)**: every release sent to the download client, and whether it arrived (see [Prowlarr: search and download missing books](Prowlarr-and-Wanted-List)).
+- **Missing from your series**: the books you don't have yet, with **Want** (see [Missing books in your series](Missing-Books) and [The wanted list and watching series and authors](Wanted-List)).
 
 **Settings**
 - **Appearance** sets the theme: **Light**, **Dark** or **Match system** (the default). The sun/moon button at the top right of every page switches between light and dark too. The choice is saved in your browser.

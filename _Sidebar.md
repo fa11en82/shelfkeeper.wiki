@@ -16,7 +16,7 @@
 - [Folder correction](Folder-Correction)
 - [Audio files](Audio-Files)
 - [Missing books](Missing-Books)
-- [Prowlarr and the wanted list](Prowlarr-and-Wanted-List)
+- [The wanted list](Wanted-List)
 - [Watching series and authors](Watching-Series-and-Authors)
 - [Notifications](Notifications)
 - [API for scripts](API)

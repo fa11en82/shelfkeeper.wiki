@@ -6,7 +6,7 @@ This page lists every option. The feature pages explain how each one behaves.
 
 ```yaml
 abs:          # how to reach Audiobookshelf
-settings:     # schedule, dry run, notifications, Prowlarr: for the whole install
+settings:     # schedule, dry run, notifications: for the whole install
 libraries:    # one block per ABS library, by its exact name
   Audiobooks:
     intake:               # Intake
@@ -18,7 +18,7 @@ libraries:    # one block per ABS library, by its exact name
     dynamic_collections:  # Collections
     overlays:             # Covers and overlays
     missing:              # Missing books
-    search:               # Prowlarr and the wanted list
+    search:               # The wanted list
     watch:                # Watching series and authors
 ```
 
@@ -46,7 +46,7 @@ libraries:    # one block per ABS library, by its exact name
 | `asset_directory` | `/config/assets` | Custom covers (see [Covers and overlays](Covers-and-Overlays)) |
 | `request_timeout` | `60` | Seconds to wait for ABS |
 | `notifications` | none | A list of targets (see [Notifications](Notifications)) |
-| `prowlarr` | none | `url`, `api_key`, and optionally `indexers`, `categories` (default `[3030]`), `timeout` (90), `verify_ssl` (see [Prowlarr and the wanted list](Prowlarr-and-Wanted-List)). A MyAnonamouse indexer is never searched |
+| `prowlarr` | | Removed in 1.7.0 (see [Why Prowlarr search was removed](Wanted-List#why-prowlarr-search-was-removed-170)); a config that still has it is refused |
 
 ## authors
 
@@ -193,19 +193,13 @@ Both take `filter` and `enabled`, and `merge_m4b: true` / `embed_metadata: true`
 
 ## search
 
+The search step keeps the wanted list up to date; it doesn't search indexers or download anything (see [The wanted list](Wanted-List)).
+
 | Key | Default | |
 |---|---|---|
-| `prefer_formats` | `[m4b, mp3]` | Points for these, the first most |
-| `prefer_protocol` | `torrent` | `torrent` or `usenet` |
-| `min_seeders` | `1` | |
-| `reject_words` | `[abridged, epub, mobi, azw3, pdf]` | Results with these words are ruled out |
-| `min_size_mb` | `15` | Smaller is an ebook or a sample |
 | `want_missing` | `false` | Every missing book goes on the wanted list |
-| `auto_grab` | `false` | Grab the best release scoring `min_score` or more |
-| `min_score` | `70` | |
-| `max_searches_per_run` | `10` | |
-| `max_grabs_per_run` | `5` | |
-| `grab_timeout_days` | `3` | A grab not imported by then is blocked and searched again |
+
+The Prowlarr settings `prefer_formats`, `prefer_protocol`, `min_seeders`, `reject_words`, `min_size_mb`, `auto_grab`, `min_score`, `max_searches_per_run`, `max_grabs_per_run` and `grab_timeout_days` were removed in 1.7.0; a config that still has them is refused with a message explaining why.
 
 ## watch
 

@@ -55,7 +55,7 @@ services:
 | `WEBUI_PORT` | `8585` | The port inside the container |
 | `TZ` | `UTC` | Time zone for schedules and log times |
 | `SHELFKEEPER_CONFIG` | `/config/config.yml` | Another config path |
-| anything else | | Available to the config as `${NAME}`, e.g. `CLIENT_API_KEY`, `HARDCOVER_TOKEN`, `DISCORD_WEBHOOK`, `PROWLARR_API_KEY` |
+| anything else | | Available to the config as `${NAME}`, e.g. `CLIENT_API_KEY`, `HARDCOVER_TOKEN`, `DISCORD_WEBHOOK` |
 
 Put secrets in a `.env` file next to `docker-compose.yml` (`NAME=value`, one per line) and pass them as `NAME=${NAME}`. Keep `.env` private.
 
