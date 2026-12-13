@@ -130,7 +130,7 @@ Maps match case-insensitively. All changes go through the ABS API.
 | `template_no_sequence` | `{author}/{series}/{title}` | In a series, no number |
 | `template_no_series` | `{author}/{title}` | Not in a series |
 | `max_moves_per_run` | `50` | |
-| `scan_wait_seconds` | `60` | Wait for ABS's scan after moving |
+| `verify_minutes` | `30` | After moving: wait for ABS's scan to finish, check every moved book, and clear old entries ABS left as missing (1.9.3; replaces `scan_wait_seconds`) |
 | `path_map` | none | `ABS path: container path`, when they differ |
 | `filter` | none | Only these books |
 | `scope` | `selected` | `selected`: only the folders you point it at (Dashboard **Fix folders**, `--folder PATH`, `folders` in `POST /api/run`). `library`: every book, on command (Folders job, `--only folders`) or on a schedule with `settings.step_schedules.folders` |
