@@ -24,7 +24,7 @@ Each feature runs only when its section is in the config, so you can start with 
 
 | Feature | What it does | Needs |
 |---|---|---|
-| [Metadata](Metadata) | Matches books that are missing data with ABS's own providers (Audible, Google and others), then tidies genres, author and narrator spellings, initials, series names, language codes and title junk | ABS only |
+| [Metadata](Metadata) | Matches the books you point it at with ABS's own providers (Audible, Google and others), then tidies genres, author and narrator spellings, initials, series names, language codes and title junk | ABS only |
 | [Collections](Collections) | Rule-based collections (`Recently Added`, `Quick Listens`, genre + decade...) and automatic ones (one per series, author, narrator, decade...), kept in sync | ABS only |
 | [Covers and overlays](Covers-and-Overlays) | Custom covers from a folder, and badges drawn on covers: series number, NEW, runtime, ABRIDGED, or your own PNGs | ABS only |
 | [Intake](Intake) | Watches a download client category or a watch folder and files each finished download into the right author (and series) folder | Download client, folders mounted |

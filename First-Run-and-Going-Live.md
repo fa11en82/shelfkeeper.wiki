@@ -27,7 +27,7 @@ Repeat until the log shows what you want.
    ```
    Those steps then leave the main run. Intake has its own `interval_minutes`, so it can't be listed.
 
-   Instead of times, a step can be `manual` (it runs only when you start it: **Run now** on its job, or `--only STEP`) or `run` (it stays in the main run). **Folders is `manual` by default**, and it only renames the folders you point it at (see [Folder correction](Folder-Correction)). New downloads that intake files are still put in the right place straight away.
+   Instead of times, a step can be `manual` (it runs only when you start it: **Run now** on its job, or `--only STEP`) or `run` (it stays in the main run). **Metadata and folders are `manual` by default**, and they only change the books and folders you point them at (see [Metadata](Metadata) and [Folder correction](Folder-Correction)). New downloads that intake files are still put in the right place straight away.
 3. To try one live run first, untick **Dry run** on the Dashboard and click **Run**.
 
 Each run goes through the steps in this order: **intake → metadata → folders → files → collections → covers → missing → search**. A step runs only if its section is in the config. Intake also runs on its own every few minutes (see [Intake: importing downloads](Intake)).

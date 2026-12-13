@@ -37,7 +37,7 @@ libraries:    # one block per ABS library, by its exact name
 | Key | Default | |
 |---|---|---|
 | `schedule` | `["03:00"]` | Daily run times, `HH:MM` in the container's `TZ` |
-| `step_schedules` | `{ folders: manual }` | Per step: times of its own (`"05:30"` or a list), `manual` (only when you start it) or `run` (in the main run). Folders is `manual` unless you set it, e.g. `{ folders: run, missing: "05:30" }`. Steps: `metadata folders files collections covers missing search` (intake has `interval_minutes`) |
+| `step_schedules` | `{ metadata: manual, folders: manual }` | Per step: times of its own (`"05:30"` or a list), `manual` (only when you start it) or `run` (in the main run). Metadata and folders are `manual` unless you set them, e.g. `{ folders: run, missing: "05:30" }`. Steps: `metadata folders files collections covers missing search` (intake has `interval_minutes`) |
 | `run_on_start` | `true` | Also run when the container starts |
 | `dry_run` | `true` in the example | Log what would change, change nothing |
 | `delete_removed_collections` | `true` | Delete collections shelfkeeper created that you remove from the config |
@@ -48,6 +48,10 @@ libraries:    # one block per ABS library, by its exact name
 | `prowlarr` | none | `url`, `api_key`, and optionally `indexers`, `categories` (default `[3030]`), `timeout` (90), `verify_ssl` (see [Prowlarr and the wanted list](Prowlarr-and-Wanted-List)) |
 
 ## metadata
+
+| Key | Default | |
+|---|---|---|
+| `scope` | `selected` | `selected`: only the books you point it at (Dashboard **Fix metadata**, `--book PATH`, `books` in `POST /api/run`); those are matched even if nothing is missing. `library`: every book missing a `when_missing` field, on command (Metadata job, `--only metadata`) or in the main run with `settings.step_schedules.metadata: run` |
 
 ### match
 
