@@ -9,7 +9,7 @@ settings:
   prowlarr:
     url: ${PROWLARR_URL}            # e.g. http://prowlarr:9696
     api_key: ${PROWLARR_API_KEY}    # Prowlarr: Settings > General > API Key
-    # indexers: [MyAnonamouse, AudioBookBay]   # only these, best first (default: every indexer)
+    # indexers: [AudioBookBay]   # only these, best first (default: every indexer except MyAnonamouse)
     # categories: [3030]            # Newznab categories to search (3030 = audiobooks)
     # timeout: 90                   # seconds to wait for all indexers
 
@@ -28,6 +28,7 @@ Click **Test connection** under **Prowlarr** on the Settings tab to check it.
 
 How a result is scored (0 to 100):
 - It's **ruled out** when its name doesn't contain the book's title (see below for titles with a colon), it has a reject word, it's smaller than `min_size_mb`, a torrent has fewer than `min_seeders` seeders, or it's the wrong kind for your client (a torrent for SABnzbd or NZBGet, an .nzb for a torrent client). Ruled-out results are greyed out with the reason, and you can still grab them.
+- **MyAnonamouse is never searched**, even when it's one of your Prowlarr indexers: MAM's rule 1.7 doesn't allow tools written with AI help, and shelfkeeper is one. Every other enabled indexer is searched as before; if MAM is listed under `indexers`, it's skipped with a warning.
 - Points for: the title (40), the author's last name (20), the series number (10, or 5 for the series name), a preferred format (15 for the first, 8 for the second), the preferred protocol (5), seeders (up to 10), and the indexer's place in `indexers` (up to 5).
 
 **Titles with a colon.** Audible titles often carry the series or extras after a colon, and some put the series first. shelfkeeper searches for, and requires, the part that names the book:

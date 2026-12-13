@@ -20,6 +20,8 @@ A token works only on `/api/` and can't create or revoke tokens. A read-only tok
 | `POST /api/run` | Start a run. Body: `only` (list of steps), `library`, `dry_run`, `folders` (folders to fix: implies `only: ["folders"]`), `books` (book folders whose metadata to update: implies `only: ["metadata"]`); or `action`: `undo_moves` / `reset_covers`. 409 while a run is going. |
 | `GET /api/jobs` | Scheduled jobs with next and last run. |
 | `GET /api/folders/no-author` | Book folders straight in the library folder, with no author folder above them (`?library=` for one library). |
+| `GET /api/authors/changes` | Books whose author list or author folder the `authors` rules would change, with the new list and folder (`?library=`). |
+| `POST /api/folders/review/dismiss` | Take a book off the review list (`{"id": "..."}`); it stays where it is. |
 | `GET /api/metadata/needs-match` | Books missing what `metadata.match.when_missing` lists (an ASIN by default), with their folder paths (`?library=` for one library). |
 | `POST /api/jobs/<id>/run`, `/pause`, `/resume` | Run a job now, or pause or resume its schedule. Ids: `run`, a step name, `intake`. |
 | `GET /api/state` | History: imports, folder moves, unmatched books, collections, missing books. |

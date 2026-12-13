@@ -14,6 +14,5 @@ Only for some features:
 |---|---|
 | Folder correction | The library folder mounted into shelfkeeper, at the same container path ABS uses |
 | Intake | A download client shelfkeeper can reach (qBittorrent, Transmission, Deluge, rTorrent/ruTorrent, SABnzbd or NZBGet), or a watch folder, and the download folder and library mounted into shelfkeeper |
-| Intake: MyAnonamouse lookup | A MyAnonamouse `mam_id` session |
 
 Nothing is changed until you switch off dry-run mode ([Going live](First-Run-and-Going-Live#going-live)).

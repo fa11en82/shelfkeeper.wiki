@@ -24,12 +24,13 @@ Each feature runs only when its section is in the config, so you can start with 
 
 | Feature | What it does | Needs |
 |---|---|---|
-| [Metadata](Metadata) | Matches the books you point it at with ABS's own providers (Audible, Google and others), then tidies genres, author and narrator spellings, initials, series names, language codes and title junk | ABS only |
+| [Metadata](Metadata) | Matches the books you point it at with ABS's own providers (Audible, Google and others), fills in what Audible doesn't have (ISBN, original year, series) from Hardcover and Open Library, makes new covers square, then tidies genres, author and narrator spellings, initials, series names, language codes and title junk | ABS only (Hardcover token optional) |
+| [Co-authors](Metadata) | Rules for books with several authors: translators and the like out of the author list, the co-author you collect first, team folders, an anthology folder; unclear ones wait in `_unorganized` | ABS only |
 | [Collections](Collections) | Rule-based collections (`Recently Added`, `Quick Listens`, genre + decade...) and automatic ones (one per series, author, narrator, decade...), kept in sync | ABS only |
 | [Covers and overlays](Covers-and-Overlays) | Custom covers from a folder, and badges drawn on covers: series number, NEW, runtime, ABRIDGED, or your own PNGs | ABS only |
 | [Intake](Intake) | Watches a download client category or a watch folder and files each finished download into the right author (and series) folder | Download client, folders mounted |
 | [Bulk import](Bulk-Import) | Scans a folder of audiobooks already on disk, shows where each would go, imports the ones you tick | Folders mounted |
-| [Folder correction](Folder-Correction) | Renames book folders into one layout, `Author/Series/01 - Title` by default; every move can be undone | Library mounted |
+| [Folder correction](Folder-Correction) | Renames book folders into one layout, `Author/Series/01 - Title` by default; books it can't file without you wait in `_unorganized`; every move can be undone | Library mounted |
 | [Audio files](Audio-Files) | Merges multi-file books into one m4b with chapters, and writes the library's metadata into the files' tags | Admin API key |
 | [Missing books](Missing-Books) | Lists the books of your series you don't have yet, from Audible's catalog, and tells you when a new one appears | ABS only |
 | [Prowlarr search and the wanted list](Prowlarr-and-Wanted-List) | Searches your indexers for wanted books, scores the results, and sends the one you pick (or the best one) to your download client | Prowlarr, intake |

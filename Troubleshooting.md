@@ -14,8 +14,7 @@
 | `intake: qBittorrent login failed` | Wrong username or password, or too many failed logins (qBittorrent then blocks the address for a while). |
 | `waiting for '...': not in the download folder yet` | The sync hasn't started yet, or `path_map` is wrong: check the path in the log. |
 | `waiting for '...': still syncing (...)` | Normal: it's imported once the sync is complete. |
-| `intake: MAM refused the mam_id session` | Create a new session in MAM (**Preferences → Security**) for the IP shelfkeeper uses. |
-| `intake: MAM has no torrent ...` | The id in the torrent comment wasn't found. Intake still uses Audible and the files. |
+| `intake.mam: MyAnonamouse support was removed` | Delete `mam:` under `intake:` (and `MAM_ID` from `.env`); see [Finding the author](Intake#finding-the-author). |
 | `can't hardlink into ..., copying instead` | The download and library are on different file systems; `mode: hardlink` copies there. |
 | `WEBUI_PASSWORD is not set` | Anyone on your network can use the web UI. Set it in `.env`. |
 | A web UI action says `a run is in progress` | Wait for the run to finish and try again. |

@@ -10,6 +10,7 @@ settings:     # schedule, dry run, notifications, Prowlarr: for the whole instal
 libraries:    # one block per ABS library, by its exact name
   Audiobooks:
     intake:               # Intake
+    authors:              # Metadata (co-authors)
     metadata:             # Metadata
     folders:              # Folder correction
     files:                # Audio files
@@ -45,7 +46,22 @@ libraries:    # one block per ABS library, by its exact name
 | `asset_directory` | `/config/assets` | Custom covers (see [Covers and overlays](Covers-and-Overlays)) |
 | `request_timeout` | `60` | Seconds to wait for ABS |
 | `notifications` | none | A list of targets (see [Notifications](Notifications)) |
-| `prowlarr` | none | `url`, `api_key`, and optionally `indexers`, `categories` (default `[3030]`), `timeout` (90), `verify_ssl` (see [Prowlarr and the wanted list](Prowlarr-and-Wanted-List)) |
+| `prowlarr` | none | `url`, `api_key`, and optionally `indexers`, `categories` (default `[3030]`), `timeout` (90), `verify_ssl` (see [Prowlarr and the wanted list](Prowlarr-and-Wanted-List)). A MyAnonamouse indexer is never searched |
+
+## authors
+
+Rules for books with more than one author. Used by metadata cleanup (the author list in ABS, for the books you point at), folder correction (the author folder), and intake / bulk import (where new books go). Without this section the first-listed author wins. See [Metadata](Metadata), "Co-authors".
+
+| Key | Default | |
+|---|---|---|
+| `drop_roles` | `[]` | Roles to take out of the author list, e.g. `[translator, illustrator, foreword, introduction, afterword, producer, adaptation]`. Matches names like `Ingrid Wolf - translator`; `editor/translator` counts when any part is listed. A book never ends up with no author |
+| `main_author` | `first` | `first`: as listed. `library`: the co-author with a folder of their own in the library leads, then the one with the most books |
+| `never_main` | `[]` | Names that never lead when someone else is listed (adapters and the like) |
+| `primary` | `{}` | `Minor: Main` pairs: when both are listed, `Main` leads |
+| `teams` | `[]` | Lists of names that share one folder when a book's authors are exactly that team |
+| `team_join` | `" & "` | How a team folder's names are joined |
+| `anthology` | none | `{ min_authors: 4, folder: Anthologies }`: books with at least that many authors go in that folder (`true` uses these defaults) |
+| `unclear` | `review` | With `main_author: library`, when no co-author stands out: `review` (wait in the review folder) or `first` |
 
 ## metadata
 
@@ -61,10 +77,27 @@ libraries:    # one block per ABS library, by its exact name
 | `when_missing` | `[asin]` | Only books missing any of: `asin isbn description narrator author genres series year publisher cover` |
 | `override_details` | `false` | `true` replaces existing fields; `false` only fills blanks |
 | `override_cover` | `false` | Also replace existing covers |
+| `square_covers` | `pad` | A new cover from a match that isn't square: `pad` (whole cover on a blurred square), `crop` (centre square) or `false` |
 | `retry_unmatched_days` | `30` | Try unmatched books again after this long |
 | `rematch` | `false` | Match books again even when they were matched before |
 | `max_per_run` | `100` | |
 | `filter` | none | Only these books (see [Filters](#filters)) |
+
+### enrich
+
+Fills in what Audible doesn't have, after matching and on the same books; only empty fields. See [Metadata](Metadata).
+
+| Key | Default | |
+|---|---|---|
+| `sources` | `[hardcover]` | Tried in order: `hardcover` (needs `hardcover_token`), `openlibrary` (needs `contact_email`; only for books you point at) |
+| `fields` | `[isbn, original_year, series]` | What to fill in |
+| `hardcover_token` | none | Your own Hardcover API token, scope `read:catalog` only |
+| `contact_email` | none | Sent to Open Library in the User-Agent, as its guidelines ask |
+| `original_year` | `tag` | `tag`: add `original_year_tag`; `year`: replace the year when the book is older than the audiobook |
+| `original_year_tag` | `First published {year}` | Must contain `{year}` |
+| `max_per_run` | `100` | |
+| `retry_days` | `30` | With `scope: library`: don't look a book up again for this long |
+| `filter`, `enabled` | | As elsewhere |
 
 ### cleanup
 
@@ -100,6 +133,7 @@ Maps match case-insensitively. All changes go through the ABS API.
 | `path_map` | none | `ABS path: container path`, when they differ |
 | `filter` | none | Only these books |
 | `scope` | `selected` | `selected`: only the folders you point it at (Dashboard **Fix folders**, `--folder PATH`, `folders` in `POST /api/run`). `library`: every book, on command (Folders job, `--only folders`) or on a schedule with `settings.step_schedules.folders` |
+| `review_folder` | `_unorganized` | Books that need you (no author, unclear co-author lead, target folder taken) wait here and are listed under **Needs review** |
 
 Templates use the [template variables](#template-variables) plus `{series_sequence_padded}` (`1` becomes `01`).
 
@@ -120,7 +154,7 @@ Templates use the [template variables](#template-variables) plus `{series_sequen
 | `initials` | `auto` | `auto`, `compact` (`J.R.R.`), `spaced` (`J. R. R.`) or `keep` |
 | `nest_series` | `true` | Use an existing `<Author>/<Series>` folder |
 | `audible_region` | `us` | `us uk ca au de fr it es jp in`, or `null` to turn Audible off |
-| `mam` | none | `{ mam_id: ${MAM_ID} }`: read the exact torrent's authors from MyAnonamouse |
+| `mam` | | Removed in 1.6.0 (MyAnonamouse's rule 1.7 doesn't allow tools written with AI help); a config that still has it is refused |
 | `replace` | `: → ꞉`, `? * < > \| → _`, `" → '`, `\ / → -` | Characters not allowed in folder names |
 | `max_per_run` | `20` | |
 | `discord_webhook` | none | Older way to get import messages; use `settings.notifications` |

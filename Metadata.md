@@ -28,6 +28,74 @@ To check **every** book instead, as before 1.5.0, set `metadata.scope: library`.
 - **Matching** runs ABS's own quick match, the same as the Match button. It tries each provider in order until one matches.
   - A book you point at is matched even if nothing is missing or it was matched before. With `scope: library`, only books missing a field in `when_missing` are matched; a matched book isn't matched again, and unmatched books are retried after `retry_unmatched_days`.
   - With `override_details: false` it only fills empty fields.
+  - **Covers come out square.** Audible's covers are square; other providers give tall book covers. When a match brings in a new cover that isn't square, shelfkeeper makes it square: the whole cover centred on a blurred, darkened copy of itself, so nothing is cut off (`square_covers: pad`, the default). `crop` takes the centre square instead; `false` leaves covers as they come. Covers a match didn't change are never touched.
   - `max_per_run` limits each run.
 - **Cleanup** rules run on the same books, and only change something when a rule applies. You can split, rename and drop genres, fix author, narrator and series spellings, normalise initials, map language codes, and strip title junk such as `(Unabridged)`.
 - All changes go through the ABS API, so ABS updates its own `metadata.json` and a rescan won't undo them.
+
+## Filling in what Audible doesn't have
+
+Audible never gives an ISBN, its year is when the audiobook came out, and some books have no series there. `enrich` looks those up elsewhere, after matching and on the same books, and fills only empty fields:
+
+```yaml
+metadata:
+  enrich:
+    sources: [hardcover, openlibrary]       # tried in order
+    fields: [isbn, original_year, series]
+    hardcover_token: ${HARDCOVER_TOKEN}     # hardcover.app > Settings > Hardcover API
+    contact_email: ${OPENLIBRARY_CONTACT}
+```
+
+- **isbn**: a print edition's ISBN-13 (the audiobook itself usually has none).
+- **original_year**: when the book first came out. By default it's added as a tag, `First published 1839` (`original_year_tag`), so ABS's year stays the audiobook's; `original_year: year` replaces the year instead. Nothing is added when it's the same year as the audiobook.
+- **series**: only for books with no series.
+- A result is used only when its title and an author agree with the book.
+
+Each source is used within its own rules:
+
+- **Hardcover** needs your own free API token, with only the **read:catalog** scope (public catalog data and search; nothing in your account): https://hardcover.app/account/api/keys/new?scope=read:catalog opens the form with it ticked. The free plan allows 60 lookups a minute and 5,000 a day; shelfkeeper waits a second between lookups and stops for the run if Hardcover says the limit is reached. Hardcover tokens can be reset while their API is in beta: if lookups start failing with HTTP 401/403, make a new one.
+- **Open Library** needs no key, but asks apps to send a contact email (`contact_email`), to make at most one request a second, and not to download in bulk. So it's only used for books you point at, never with `scope: library`. If Open Library blocks your IP, contact openlibrary@archive.org.
+- **Google Books** isn't offered: its terms forbid keeping permanent copies of what its API returns. **Goodreads** has no public API.
+
+With `scope: library`, enrich looks up books missing a field in `fields` and doesn't look a book up again for `retry_days` (30).
+
+## Covers: always square
+
+Audible's covers are square; book covers from other providers are tall. When a match brings in a new cover that isn't square, shelfkeeper makes it square:
+
+- `square_covers: pad` (default): the whole cover, centred on a blurred, darkened copy of itself. Nothing is cut off.
+- `square_covers: crop`: the centre square.
+- `square_covers: false`: covers stay as they come.
+
+It's set under `metadata.match`. Covers that a match didn't change (one you picked, or `override_cover: false` keeping the old one) are never touched.
+
+## Co-authors: who the book belongs to
+
+Co-authored books list their authors in whatever order the provider gave: the adapter before Neil Gaiman for *The Sandman*, a translator next to the author, seven names for an anthology. By default (as before 1.6.0) the first-listed author wins: their name leads in Audiobookshelf and their folder gets the book. The `authors` section of a library changes that. It applies in three places with the same result: the author list in Audiobookshelf (metadata cleanup, on the books you point at), the author folder (folder correction), and where intake and bulk import file new books.
+
+```yaml
+libraries:
+  Audiobooks:
+    authors:
+      drop_roles: [translator, illustrator, foreword, introduction, afterword, producer, adaptation]
+      main_author: library            # first: as listed (default); library: the co-author you collect most
+      never_main: [Dirk Maggs]        # adapters and the like: never the main author when others are listed
+      primary:                        # when both are listed, the second name leads
+        Terry Maggert: J.N. Chaney
+      teams:                          # these authors together share one folder: "Sharon Lee & Steve Miller"
+        - [Sharon Lee, Steve Miller]
+      team_join: " & "
+      anthology: { min_authors: 4, folder: Anthologies }
+      unclear: review                 # no co-author stands out: review (wait in _unorganized) or first
+```
+
+What each rule does, in the order they're applied:
+
+1. **`drop_roles`**: providers often list contributors as `Ingrid Wolf - translator` or `Neil Gaiman - foreword`. Names with one of these roles are taken out of the author list (`editor/translator` counts when any part is listed). A book never ends up with no author: if every name has a role, they all stay. Leave `editor` out of the list if your anthologies are filed by their editor.
+2. **`teams`**: when a book's authors are exactly a team, it goes in the team's shared folder (`Sharon Lee & Steve Miller`, joined with `team_join`). The author list in ABS keeps both names.
+3. **`anthology`**: a book with at least `min_authors` authors (after roles are dropped) goes in the anthology folder (`Anthologies`) instead of a folder named after seven people.
+4. **`primary`**: `Terry Maggert: J.N. Chaney` means: when both are listed, J.N. Chaney leads, whatever the order.
+5. **`main_author: library`**: otherwise the co-author you collect most leads: first one with a folder of their own in your library, then the one with the most books. A book's current folder doesn't count as evidence for itself. **`never_main`** names never lead when someone else is listed (with `main_author: first` it still applies).
+6. **`unclear`**: with `main_author: library`, when no co-author stands out (both or neither have a folder, and as many books) and no rule above applies, the book isn't guessed: `review` sends it to the review folder (`_unorganized`, see 8) until you decide; `first` uses the first-listed author.
+
+To see what the rules would change, click **Author fixes** in the Dashboard's **Fix metadata** box: it fills in every book whose author list or author folder would change. **Preview** shows the new author lists; the same paths in **Fix folders** preview the moves. `GET /api/authors/changes` gives the same list. A full library scan suits this because it's read-only; nothing changes until you click **Update** or **Move**.

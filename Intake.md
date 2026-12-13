@@ -73,17 +73,17 @@ Notes per client:
 
 ## Finding the author
 
-Intake reconciles three sources:
+Intake reconciles two sources:
 
 | Source | What it gives | Setting |
 |---|---|---|
-| **MyAnonamouse** | The author and narrator lists and the series of the exact torrent | `mam: { mam_id: ${MAM_ID} }` (optional) |
 | **Audible** | Official author spelling and series, by ASIN or by title | `audible_region: us` (default; `null` turns it off) |
 | **The download** | An `.opf` or `metadata.json`, then the audio tags (album artist, then artist without the narrators) | always on |
 
-- **MyAnonamouse** (torrent clients): the torrent's MAM id is read from its comment (`MID=123456` or a `myanonamouse.net/t/123456` link). Create a `mam_id` session in MAM under **Preferences → Security**, for the IP address shelfkeeper connects from. Put it in `.env` as `MAM_ID=...`.
+- **MyAnonamouse isn't used** (removed in 1.6.0). MAM's rule 1.7 doesn't allow tools written with AI help to use its site or API, and shelfkeeper is one. A config with `intake.mam` is refused with a message saying so: delete it, and `MAM_ID` from `.env`. Prowlarr searches skip a MyAnonamouse indexer for the same reason (see [Prowlarr: search and download missing books](Prowlarr-and-Wanted-List)).
 - **Audible** is only trusted when the title matches and it shares an author with the other sources, so a wrong search result can't win.
-- **Choosing the folder:** if any source names an author folder that already exists, that folder is used. Otherwise a new folder gets Audible's spelling, then MAM's, then the files'. As a last resort, the download name is matched against your existing author folders.
+- **Choosing the folder:** if any source names an author folder that already exists, that folder is used. Otherwise a new folder gets Audible's spelling, then the files'. As a last resort, the download name is matched against your existing author folders.
+- **Co-authors** follow the library's `authors` rules (see [Co-authors: who the book belongs to](Metadata#co-authors-who-the-book-belongs-to)): roles dropped, main author first, team and anthology folders. When the lead is unclear (`unclear: review`), the book goes to the review folder.
 - If nothing works, the book goes to `unknown_author_folder` (default `_unorganized`) for you to sort.
 
 The **History** tab shows what each source said for every download.
@@ -146,7 +146,7 @@ Nothing is copied, and the download stays in its category, untouched. Choose one
 2. On the Dashboard, tick only **intake** and click **Run**.
 3. The log shows each download and what would happen to it, for example:
    ```
-   [Audiobooks] intake: 'Some Book' authors: Audible Jane Doe; MAM Jane Doe; files Jane Doe
+   [Audiobooks] intake: 'Some Book' authors: Audible Jane Doe; files Jane Doe
    [dry-run] [Audiobooks] intake: Some Book  ->  Jane Doe/Some Book  (author from Audible)
    [dry-run] [Audiobooks] intake: qBittorrent: 'Some Book' tag EX, category -> seeding
    ```
