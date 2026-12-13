@@ -45,7 +45,7 @@ libraries:    # one block per ABS library, by its exact name
 | `delete_below_minimum` | `true` | Delete its collections that drop under `minimum_items` |
 | `asset_directory` | `/config/assets` | Custom covers (see [Covers and overlays](Covers-and-Overlays)) |
 | `request_timeout` | `60` | Seconds to wait for ABS |
-| `notifications` | none | A list of targets (see [Notifications](Notifications)) |
+| `notifications` | none | A list of agents: `discord`, `email`, `gotify`, `lunasea`, `ntfy`, `pushbullet`, `pushover`, `slack`, `telegram`, `webhook`, `apprise`. Each takes `enabled`, `name`, `events` and its own settings (see [Notifications](Notifications)); easiest in **Settings → Notifications** |
 | `prowlarr` | | Removed in 1.7.0 (see [Why Prowlarr search was removed](Wanted-List#why-prowlarr-search-was-removed-170)); a config that still has it is refused |
 
 ## authors
@@ -150,7 +150,7 @@ Templates use the [template variables](#template-variables) plus `{series_sequen
 | `settle_minutes` | `5` | Files must be unchanged this long |
 | `mode` | `hardlink` | `hardlink` (keeps seeding, no extra space; copies across file systems or separate mounts), `copy` or `move`. Default was `copy` before 1.8.0 |
 | `convert` | on | One `.m4b` with chapters from anything that isn't one already: `false` to turn off, or `chapters` (`files` / `audible`), `regions` (default `[us, ca, uk, au]`), `tolerance_seconds` (30), `bitrate` (`128k`), `timeout_minutes` (240). See [Intake](Intake#one-m4b-with-chapters) |
-| `after_import` | none | `category`, `tags`, `tracker_tags: { tracker.domain: TAG }` |
+| `after_import` | none | `category` (qBittorrent, Transmission labels...: move the download there once the book is in the library), `tags`, `tracker_tags: { tracker.domain: TAG }`. Tags already on the download are kept; shelfkeeper only adds |
 | `unknown_author_folder` | `_unorganized` | Where books with no author found go |
 | `multi_author` | `auto` | `auto` (the library's habit), `combined` (`A, B`) or `first` |
 | `initials` | `auto` | `auto`, `compact` (`J.R.R.`), `spaced` (`J. R. R.`) or `keep` |

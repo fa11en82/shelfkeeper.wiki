@@ -38,3 +38,15 @@ Yes, since 1.9.0: anything that isn't already one `.m4b` becomes one m4b with ch
 
 **How do I get downloads into the intake category automatically?**
 Create an `audiobooks` category (and a `seeding` one for after the import) in your download client and have whatever adds the downloads set it. Step by step for every client, and what to do with downloads you already have: [Intake](Intake#setting-up-the-categories-in-your-download-client).
+
+**Does intake rename or change my downloads?**
+No. Intake only reads the download and writes into the library: the new folder is named after the book's title, and the download keeps its name, files and tags, so seeding goes on. With hardlinks the library files are new links to the same data, and shelfkeeper never writes tags into a file that's still linked to a download. With qBittorrent it can move the torrent to another category afterwards (`after_import.category`); tags already on it are kept. See [Intake](Intake).
+
+**I have two copies of the same book. Which one stays?**
+When folder correction finds a book's folder already taken, the second copy waits in `_unorganized`. **Needs review → Compare…** shows both (length, bitrate, codec, files, size) and suggests one; you choose. `--conflicts` and `--resolve-conflict PATH --keep new|old` do the same from the command line. See [Folder correction](Folder-Correction).
+
+**Which notification services does it support, and where do I set them up?**
+Discord, email (SMTP), Gotify, LunaSea, ntfy, Pushbullet, Pushover, Slack, Telegram, any webhook (with your own JSON payload) and Apprise (100+ more). Set them up, test them and pick what each one gets in **Settings → Notifications**; they're saved under `settings.notifications` in config.yml. See [Notifications](Notifications).
+
+**Can I change settings without editing YAML?**
+The general settings (dry run, run times, run on start, timeout) and the notification agents, yes: **Settings** in the web UI. They're written into config.yml without touching the rest of the file. Libraries, intake, authors and collections are edited on the **Config** tab.

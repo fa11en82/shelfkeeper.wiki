@@ -2,47 +2,72 @@
 
 # Notifications
 
-shelfkeeper can tell you when something happens. Add targets under `settings:`; each one picks its events.
+shelfkeeper can tell you when something happens. The easiest way to set it up is **Settings → Notifications** in the web UI: pick an agent, switch on **Enable agent**, fill in its settings, tick the **Notification types**, click **Test**, then **Save changes**. It's saved under `settings.notifications` in config.yml, where you can also write it by hand.
 
-| Event | Sent when |
+**Notification types** (`events:`):
+
+| Type | Sent when |
 |---|---|
 | `import` | Intake put a download in the library (one message per check, listing every book). |
-| `review` | A download is waiting under **Needs review** on the Dashboard. |
-| `error` | A run, or the intake check, logged an error. The message holds the first 10 error lines. A config that stops loading is reported too, to the targets of the last config that worked. |
+| `review` | A download, or a book in the review folder, is waiting under **Needs review** on the Dashboard. |
+| `error` | A run, or the intake check, logged an error. The message holds the first 10 error lines. A config that stops loading is reported too, to the agents of the last config that worked. |
 | `run` | A run finished, with how long it took and its result. Not sent for the 10-minute intake check. |
 | `missing` | A book you don't have appeared in one of your series (see [Missing books in your series](Missing-Books)). Not sent for what the first check finds. |
 
-Without `events:`, a target gets `import`, `review`, `error` and `missing`. (`grab` was for Prowlarr grabs, removed in 1.7.0; it's accepted and ignored.) Dry runs send nothing.
+Without `events:`, an agent gets `import`, `review`, `error` and `missing`. (`grab` was for Prowlarr grabs, removed in 1.7.0; it's accepted and ignored.) Dry runs send nothing.
+
+**Agents** (the ones the *arr apps and Seerr offer, plus Apprise). Required settings in bold:
+
+| Agent (`type:`) | Settings | Notes |
+|---|---|---|
+| Discord (`discord`) | **`webhook`**, `username`, `avatar_url`, `embed` | `embed: true` sends a coloured card (green import, orange review, red error) instead of text |
+| Email (`email`) | **`host`**, `port`, `security` (`starttls` default, `ssl`, `none`), `username`, `password`, **`from`**, `sender_name`, **`to`** (one or more) | Plain text and HTML. Gmail and similar need an app password |
+| Gotify (`gotify`) | **`url`**, **`token`** (an application token), `priority` | Markdown; errors priority 8, the rest 5 |
+| LunaSea (`lunasea`) | **`webhook`** (a device or user webhook), `profile` | |
+| ntfy (`ntfy`) | **`topic`**, `url` (default ntfy.sh), `token` or `username`/`password`, `priority`, `tags` | Errors priority 4 |
+| Pushbullet (`pushbullet`) | **`access_token`**, `channel_tag` | |
+| Pushover (`pushover`) | **`app_token`**, **`user_key`**, `priority`, `device`, `sound` | HTML; errors priority 1 |
+| Slack (`slack`) | **`webhook`** (an Incoming Webhook) | |
+| Telegram (`telegram`) | **`bot_token`** (from @BotFather), **`chat_id`**, `thread_id` (a topic in a group), `silent` | |
+| Webhook (`webhook`) | **`url`**, `auth_header`, `payload`, `headers` | See below |
+| Apprise (`apprise`) | **`url`** (an Apprise API server), `key` or `urls`, `tag`, `token` | Reaches 100+ more services |
+
+Every agent also takes `enabled: false` (keep it, send nothing; the **Enable agent** switch), `name:` (a label in the log) and `events:`. An agent can be listed more than once (two Discord channels, say); the Settings page edits the first of each type and leaves the others as they are.
+
+**Webhook payload.** Without `payload`, the webhook gets `{"event", "title", "lines", "text"}`. With it, you write the JSON yourself, and `{{event}}`, `{{subject}}`, `{{message}}` and `{{lines}}` (a JSON list) are filled in, the way Seerr's webhook works:
+
+```yaml
+    - type: webhook
+      url: https://example.local/hook
+      auth_header: Bearer ${HOOK_TOKEN}
+      payload: '{"app": "shelfkeeper", "type": "{{event}}", "title": "{{subject}}", "body": "{{message}}"}'
+```
+
+Written by hand:
 
 ```yaml
 settings:
   notifications:
     - type: discord
       webhook: ${DISCORD_WEBHOOK}
-    - type: ntfy
-      topic: shelfkeeper              # https://ntfy.sh/shelfkeeper, or your own server:
-      # url: https://ntfy.example.com
-      # token: ${NTFY_TOKEN}          # or username: / password:
-      # priority: 3                   # 1-5; errors default to 4
-      events: [import, review, error, run, missing]
-    - type: pushover
-      app_token: ${PUSHOVER_APP_TOKEN}
-      user_key: ${PUSHOVER_USER_KEY}
-      # priority: 0                   # errors default to 1; device: and sound: are optional
-    - type: apprise                   # an Apprise API server: reaches Slack, Telegram, Gotify, email and 100+ more
-      url: http://apprise:8000
-      key: shelfkeeper                # a saved Apprise config (optional tag: limits it), or instead:
-      # urls: "tgram://bot-token/chat-id, mailto://user:pass@example.com"
-      # token: ${APPRISE_TOKEN}       # if the Apprise server wants one
-    - type: webhook                   # your own endpoint: POSTs {event, title, lines, text} as JSON
-      url: http://example.local/hook
-      # headers: { Authorization: "Bearer ${HOOK_TOKEN}" }
+      embed: true
+    - type: telegram
+      bot_token: ${TELEGRAM_BOT_TOKEN}
+      chat_id: "123456789"
+      events: [import, review, error]
+    - type: email
+      host: smtp.gmail.com
+      username: me@gmail.com
+      password: ${SMTP_PASSWORD}
+      from: me@gmail.com
+      to: [me@gmail.com]
       events: [error]
+    - type: ntfy
+      topic: shelfkeeper
+      enabled: false
 ```
 
-- Keep tokens in `.env` and use `${VAR}`, like the ABS token. Failed sends are logged without the URL, because it usually holds a token.
-- `name:` (optional) labels a target in the log.
-- Discord, ntfy and Apprise get Markdown, Pushover gets the same text as HTML, and the webhook gets plain text.
-- To check your targets, save the config and click **Send test notification** on the Settings tab.
+- Keep tokens and passwords in `.env` and write `${VAR}`, like the ABS token; the Settings page shows `${VAR}` as it is, never the value. Failed sends are logged without the URL, because it usually holds a token.
+- Discord, ntfy, Gotify and Apprise get Markdown; Pushover, Telegram and email get HTML; Slack gets its own bold; LunaSea, Pushbullet and webhooks get plain text.
 
 Logs are in `config/logs/shelfkeeper.log`, and in `docker compose logs -f shelfkeeper`. Add `--debug` to a command-line run for more detail.

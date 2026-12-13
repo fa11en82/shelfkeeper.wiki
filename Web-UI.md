@@ -27,9 +27,12 @@
 - **Managed collections**: collections shelfkeeper created or adopted.
 - **Missing from your series**: the books you don't have yet, with **Want** (see [Missing books in your series](Missing-Books) and [The wanted list and watching series and authors](Wanted-List)).
 
-**Settings**
-- **Appearance** sets the theme: **Light**, **Dark** or **Match system** (the default). The sun/moon button at the top right of every page switches between light and dark too. The choice is saved in your browser.
-- **Notifications**: **Send test notification** sends one message to every target in `settings.notifications` (see [Notifications](Notifications)).
+**Settings** (1.10.0) has four sections along the top:
+- **General**: **Dry run**, **Run times**, **Run on start** and the ABS request timeout, as switches and fields. **Save changes** writes them into `settings:` in config.yml; the rest of the file, comments included, is left as it is, and the previous version goes to `config.yml.bak`. Below them, **Appearance** sets the theme: **Light**, **Dark** or **Match system** (the default), saved in your browser; the sun/moon button at the top right switches too.
+- **Notifications**: one page per agent (Discord, Email, Gotify, LunaSea, ntfy, Pushbullet, Pushover, Slack, Telegram, Webhook, Apprise). Each has **Enable agent**, its settings, the **Notification types** it gets, **Save changes**, **Test** (sends a test with what's in the form, before saving) and **Remove**. A green dot in the list marks an enabled agent, orange a disabled one. **Test all saved agents** sends one message to every enabled agent in config.yml. See 14.
 - **API tokens**: create and revoke tokens for scripts (see [API for scripts](API)).
+- **About**: the version, the config file in use, and links to the wiki, changelog, source and image.
+
+Libraries, intake, authors and the other per-library settings stay on the **Config** tab.
 
 The UI asks for the password whenever `WEBUI_PASSWORD` is set. Don't expose port 8585 to the internet. Put it behind your reverse proxy with authentication if you need remote access.
