@@ -121,7 +121,8 @@ right after them; the rest of the setup is the same.
 
 1. **Category:** in qBittorrent, add a category (for example `audiobooks`) with its own save path, and add a second
    one (for example `seeding`) for after the import. Set the category on your audiobook torrents, or have your
-   download tool (an *arr app, autobrr, an RSS rule) set it.
+   download tool (autobrr, an RSS rule) set it. Step by step for every client, and what to do with downloads you
+   already have: [guide 7.2](Intake#the-download-client), under **Setting up the categories**.
 2. **Automatic Torrent Management (optional but useful):** in **Tools → Options → Downloads**, set **Default Torrent
    Management Mode** to **Automatic**. Then a torrent's files move to the `seeding` folder when intake changes its
    category, which takes them out of the folder being watched or synced.
@@ -139,8 +140,9 @@ prints a version number. `Forbidden` means a wrong key, or the WebUI only accept
 #### Other download clients
 
 Do the same three things in your client: a category (or label) for audiobooks, ideally a second one for after the
-import, and a way for shelfkeeper to log in. Then use `client:` in step 6 instead of `qbittorrent:`, with the `type`
-and keys from the [guide, 7.2](Home):
+import, and a way for shelfkeeper to log in. Step-by-step instructions per client are in
+[guide 7.2](Intake#the-download-client), under **Setting up the categories**. Then use `client:` in step 6 instead of `qbittorrent:`, with the `type`
+and keys from the [guide, 7.2](Intake#the-download-client):
 
 | Client | Category | Login |
 |---|---|---|
@@ -198,7 +200,7 @@ Apply it: `docker compose up -d`.
 2. Optional extras, each explained in the guide:
    - **Messages** for every import and review, on Discord, ntfy, Pushover or through Apprise: see
      [notifications](Notifications);
-   - **Tags** on imported downloads, also per tracker ([7.6](Home)).
+   - **Tags** on imported downloads, also per tracker ([7.6](Intake#after-the-import-and-reviews)).
 3. **Validate**, **Save**, then `docker compose up -d` if you changed `.env` or `docker-compose.yml`.
 4. On the Dashboard, tick only **intake**, keep **Dry run** ticked, and click **Run**.
 
@@ -243,7 +245,7 @@ would go:
 Everything else is optional; add a section to the config when you want it. Each page has an example to copy:
 
 - [Audio files](Audio-Files): merge multi-file books into one m4b, write metadata into the files' tags
-- [Bulk import](Home): bring in a folder of audiobooks that's already on disk
+- [Bulk import](Bulk-Import): bring in a folder of audiobooks that's already on disk
 - [Missing books](Missing-Books): the books of your series you don't have yet
 - [The wanted list and watching series and authors](Wanted-List)
 - [Notifications](Notifications) and an [API for scripts](API)

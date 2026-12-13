@@ -32,3 +32,9 @@ No, not since 1.7.0. shelfkeeper was written with AI help, and some private trac
 
 **Something went wrong. Where do I look?**
 The **Log** on the Dashboard (filter it to errors), or `config/logs/shelfkeeper.log`. Most messages are explained in [Troubleshooting](Troubleshooting). If that doesn't help, [open an issue](https://github.com/fa11en82/shelfkeeper/issues) with the log lines (remove any tokens or addresses first).
+
+**Does intake convert mp3 books to m4b?**
+Yes, since 1.9.0: anything that isn't already one `.m4b` becomes one m4b with chapters (the release's own, or Audible's through ABS when the runtime matches). The download itself isn't touched, so it keeps seeding. `intake.convert: false` turns it off. See [Intake](Intake#one-m4b-with-chapters).
+
+**How do I get downloads into the intake category automatically?**
+Create an `audiobooks` category (and a `seeding` one for after the import) in your download client and have whatever adds the downloads set it. Step by step for every client, and what to do with downloads you already have: [Intake](Intake#setting-up-the-categories-in-your-download-client).

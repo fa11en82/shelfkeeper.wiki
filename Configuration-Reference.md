@@ -148,6 +148,7 @@ Templates use the [template variables](#template-variables) plus `{series_sequen
 | `interval_minutes` | `10` | How often to check between runs |
 | `settle_minutes` | `5` | Files must be unchanged this long |
 | `mode` | `hardlink` | `hardlink` (keeps seeding, no extra space; copies across file systems or separate mounts), `copy` or `move`. Default was `copy` before 1.8.0 |
+| `convert` | on | One `.m4b` with chapters from anything that isn't one already: `false` to turn off, or `chapters` (`files` / `audible`), `regions` (default `[us, ca, uk, au]`), `tolerance_seconds` (30), `bitrate` (`128k`), `timeout_minutes` (240). See [Intake](Intake#one-m4b-with-chapters) |
 | `after_import` | none | `category`, `tags`, `tracker_tags: { tracker.domain: TAG }` |
 | `unknown_author_folder` | `_unorganized` | Where books with no author found go |
 | `multi_author` | `auto` | `auto` (the library's habit), `combined` (`A, B`) or `first` |
