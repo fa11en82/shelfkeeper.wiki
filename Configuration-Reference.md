@@ -60,8 +60,9 @@ Rules for books with more than one author. Used by metadata cleanup (the author 
 | `primary` | `{}` | `Minor: Main` pairs: when both are listed, `Main` leads |
 | `teams` | `[]` | Lists of names that share one folder when a book's authors are exactly that team |
 | `team_join` | `" & "` | How a team folder's names are joined |
-| `anthology` | none | `{ min_authors: 4, folder: Anthologies }`: books with at least that many authors go in that folder (`true` uses these defaults) |
+| `anthology` | none | `{ min_authors: 5, folder: Anthologies }`: books with at least that many authors go in that folder (`true` uses these defaults) |
 | `unclear` | `review` | With `main_author: library`, when no co-author stands out: `review` (wait in the review folder) or `first` |
+| `keep_current` | `true` | A book already in one of its authors' folders (or a folder named for all of them) keeps that author as the lead and stays there. Series/franchise folders aren't author folders. `never_main` and `primary` still win (1.9.2) |
 
 ## metadata
 
