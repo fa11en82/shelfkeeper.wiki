@@ -41,10 +41,13 @@ Writes the library's metadata (title, authors, narrators, series, genres, descri
         chapters: false       # true = also write ABS's chapters into the files
         embed_existing: false # true = also do every book on the first run, max_per_run at a time
         max_per_run: 50
+        skip_hardlinked: true # leave books whose files are hardlinked to a download alone (see below)
         # filter: { genre: Fantasy }
 ```
 
 `embed_metadata: true` uses those defaults.
+
+**Hardlinked books are skipped.** ABS writes the new tags into the existing audio file. For a book that intake or bulk import hardlinked (the default since 1.8.0, [Copy, hardlink or move](Intake#copy-hardlink-or-move)), that file is also the download your client is seeding, so embedding would change it and the torrent would fail its check. So a book is skipped while any of its files has another link, and embedded on a later run once the download is gone. shelfkeeper checks the files through the library mount (with `folders.path_map` when the paths differ). When it can't see the library, it goes by what intake and bulk import recorded at import time; then those books are skipped until you mount the library. `skip_hardlinked: false` turns this off; only do that if you don't seed the downloads.
 
 How it works:
 - **Only changed books.** shelfkeeper remembers a fingerprint of each book's metadata. The first run only notes how every book is now. After that, a book is embedded again whenever its metadata changes, for example after a match or a cleanup rule in the same run. To do the whole library once, set `embed_existing: true` before the first run.

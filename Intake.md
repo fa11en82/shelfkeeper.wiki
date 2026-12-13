@@ -103,11 +103,20 @@ The **History** tab shows what each source said for every download.
 
 | `mode` | What happens |
 |---|---|
-| `copy` (default) | Copies the files. Seeding and syncing are not affected. |
-| `hardlink` | Links the files instead, which takes no extra space. Only possible when the download folder and the library are on the same file system; otherwise it copies and says so once in the log. |
+| `hardlink` (default) | Links the files instead of copying them: the book appears in the library and the download keeps seeding, with no extra disk space. Only possible when the download folder and the library are on the same file system and inside one container mount; otherwise it copies and says so once in the log. |
+| `copy` | Copies the files. Seeding and syncing are not affected, but the book takes its space twice. |
 | `move` | Moves the files. A torrent client can no longer seed them. With a watch folder, this empties it. |
 
 Files are placed under a temporary `*.shelfkeeper-partial` name and the size is checked before the folder gets its real name, so ABS never sees half a book.
+
+**Why hardlink is the default (1.8.0).** A hardlink is a second name for the same file on disk. The library gets the book at once, the torrent keeps seeding from the original name, and nothing is stored twice; when the client later deletes the download, the library copy stays. Moving or renaming the library folder (folder correction) doesn't affect the download either.
+
+**What not to do with hardlinked books.** Both names share one file, so anything that writes *into* the file changes the download too, and the torrent then fails its check:
+- **ABS's Embed metadata** writes the new tags into the existing file. shelfkeeper's own embed step skips books that are still linked (`skip_hardlinked`, [Embed metadata](Audio-Files#embed-metadata)) and embeds them once the download is gone. Don't use **Embed metadata** in ABS's own menus on a book that's still seeding.
+- **Merging into one m4b** is fine: it writes a new file and only takes the originals out of the library folder.
+- Covers, `metadata.json`/`.opf` and folder moves are separate files or renames, so they're fine too.
+
+For hardlinks to work in Docker, the download folder and the library must be inside the **same container mount** (for example `- /srv/media:/srv/media`, holding both). Two separate mounts count as two file systems even on the same disk, and intake then copies (the log says so once). Set `mode: copy` to always copy.
 
 ## After the import, and reviews
 

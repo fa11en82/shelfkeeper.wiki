@@ -147,7 +147,7 @@ Templates use the [template variables](#template-variables) plus `{series_sequen
 | `library_path` | the library's first folder | Where books go, inside the container |
 | `interval_minutes` | `10` | How often to check between runs |
 | `settle_minutes` | `5` | Files must be unchanged this long |
-| `mode` | `copy` | `copy`, `hardlink` (copies across file systems) or `move` |
+| `mode` | `hardlink` | `hardlink` (keeps seeding, no extra space; copies across file systems or separate mounts), `copy` or `move`. Default was `copy` before 1.8.0 |
 | `after_import` | none | `category`, `tags`, `tracker_tags: { tracker.domain: TAG }` |
 | `unknown_author_folder` | `_unorganized` | Where books with no author found go |
 | `multi_author` | `auto` | `auto` (the library's habit), `combined` (`A, B`) or `first` |
@@ -173,6 +173,7 @@ Templates use the [template variables](#template-variables) plus `{series_sequen
 | `embed_metadata.backup` | `true` | ABS keeps the originals in its cache |
 | `embed_metadata.chapters` | `false` | Also write ABS's chapters into the files |
 | `embed_metadata.embed_existing` | `false` | Also do every book on the first run |
+| `embed_metadata.skip_hardlinked` | `true` | Skip books whose files are still hardlinked to a download (ABS writes tags into the file itself, which would change the seeding download); they're embedded once the download is gone |
 | `embed_metadata.max_per_run` | `50` | |
 
 Both take `filter` and `enabled`, and `merge_m4b: true` / `embed_metadata: true` use the defaults.
