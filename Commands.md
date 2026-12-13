@@ -16,6 +16,8 @@ docker compose run --rm shelfkeeper --run --library "Audiobooks"   # one library
 docker compose run --rm shelfkeeper --run --debug               # more detail in the log
 docker compose run --rm shelfkeeper --reset-covers              # restore every original cover, then exit
 docker compose run --rm shelfkeeper --undo-moves                # move back the last run's folder moves, then exit
+docker compose run --rm shelfkeeper --conflicts                 # list books whose folder was taken, comparing the two copies
+docker compose run --rm shelfkeeper --resolve-conflict "_unorganized/Book [ASIN]" --keep new   # or --keep old
 ```
 
 | Option | What it does |
@@ -28,6 +30,8 @@ docker compose run --rm shelfkeeper --undo-moves                # move back the 
 | `--library NAME` | Only this library. Repeatable |
 | `--reset-covers` | Put every cover shelfkeeper changed back to its original. Follows `dry_run` in the config |
 | `--undo-moves` | Reverse the most recent run that moved folders. Repeat to go further back. Follows `dry_run` |
+| `--conflicts` | List the books waiting in the review folder because their folder was already taken, with both copies compared (length, bitrate, codec, files, size) and a suggestion, then exit (1.9.4) |
+| `--resolve-conflict PATH --keep new\|old` | Resolve one: `new` replaces the library copy with the review copy, `old` removes the review copy (ABS entry and files). PATH is the review-folder path or the folder it wanted. Follows `dry_run` |
 | `--debug` | Debug-level logging |
 | `--config PATH` | Another config file (default `/config/config.yml`, or `SHELFKEEPER_CONFIG`) |
 | `--web` | Start the web UI and the scheduler (what the container does by default) |
