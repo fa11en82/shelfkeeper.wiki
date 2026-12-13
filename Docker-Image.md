@@ -12,10 +12,10 @@ Published for **amd64** and **arm64** (so it also runs on a Raspberry Pi 4/5 or 
 | Tag | Follows |
 |---|---|
 | `latest` | The newest release |
-| `1.4` | The newest `1.4.x` (fixes only) |
-| `1.4.0` | Exactly that release |
+| `1.5` | The newest `1.5.x` (fixes only) |
+| `1.5.0` | Exactly that release |
 
-Pin `major.minor` (for example `fa11en82/shelfkeeper:1.4`) if you want fixes but no new features without choosing to. Update with `docker compose pull && docker compose up -d`; your `config/` folder is kept. Releases are listed on the [repository's tags](https://github.com/fa11en82/shelfkeeper/tags).
+Pin `major.minor` (for example `fa11en82/shelfkeeper:1.5`) if you want fixes but no new features without choosing to. Update with `docker compose pull && docker compose up -d`; your `config/` folder is kept. Releases are listed on the [repository's tags](https://github.com/fa11en82/shelfkeeper/tags); what changed in each is in the [CHANGELOG](https://github.com/fa11en82/shelfkeeper/blob/main/CHANGELOG.md).
 
 ## docker-compose.yml explained
 
