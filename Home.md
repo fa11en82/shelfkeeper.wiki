@@ -25,18 +25,18 @@ Each feature runs only when its section is in the config, so you can start with 
 | Feature | What it does | Needs |
 |---|---|---|
 | [Metadata](Metadata) | Matches the books you point it at with ABS's own providers (Audible, Google and others), fills in what Audible doesn't have (ISBN, original year, series) from Hardcover and Open Library, makes new covers square, then tidies genres, author and narrator spellings, initials, series names, language codes and title junk | ABS only (Hardcover token optional) |
-| [Co-authors](Metadata) | Rules for books with several authors: translators and the like out of the author list, the co-author you collect first, books stay in the author folder you filed them under, team folders, an anthology folder; unclear ones wait in `_unorganized` | ABS only |
+| [Co-authors](Metadata) | Rules for books with several authors: translators and the like out of the author list, the co-author you collect first, books stay in the author folder you filed them under, team folders, an anthology folder, franchise folders (Star Wars and the like, whoever wrote the book); unclear ones wait in `_unorganized` | ABS only |
 | [Collections](Collections) | Rule-based collections (`Recently Added`, `Quick Listens`, genre + decade...) and automatic ones (one per series, author, narrator, decade...), kept in sync | ABS only |
 | [Covers and overlays](Covers-and-Overlays) | Custom covers from a folder, and badges drawn on covers: series number, NEW, runtime, ABRIDGED, or your own PNGs | ABS only |
-| [Intake](Intake) | Watches a download client category or a watch folder and files each finished download into the right author (and series) folder, named after the book's title, converted to one m4b with chapters when needed; the download is never changed, and can be moved to a seeding category afterwards | Download client or watch folder, folders mounted |
+| [Intake](Intake) | Watches a download client category or a watch folder and files each finished download into the right author (and series) folder, named after the book's title, converted to one m4b with chapters when needed; the download is never changed, and can be moved to a seeding category afterwards. The Downloads page shows what's still downloading, stalled or waiting, with progress | Download client or watch folder, folders mounted |
 | [Bulk import](Bulk-Import) | Scans a folder of audiobooks already on disk, shows where each would go, imports the ones you tick | Folders mounted |
 | [Folder correction](Folder-Correction) | Renames book folders into one layout, `Author/Series/01 - Title` by default, reusing your author folders' spelling; checks every move in ABS and clears left-behind missing entries; books it can't file without you wait in `_unorganized`, and two copies of the same book can be compared to keep the better one; every move can be undone | Library mounted |
 | [Audio files](Audio-Files) | Merges multi-file books into one m4b with chapters, and writes the library's metadata into the files' tags | Admin API key |
 | [Missing books](Missing-Books) | Lists the books of your series you don't have yet, from Audible's catalog, and tells you when a new one appears | ABS only |
-| [The wanted list](Wanted-List) | Books you want, marked once they're in the library. shelfkeeper doesn't search or download ([why](Wanted-List#why-prowlarr-search-was-removed-170)) | ABS only |
+| [The wanted list](Wanted-List) | Books you want, found by searching Audible by title, author or series, and marked once they're in the library. shelfkeeper doesn't search or download ([why](Wanted-List#why-prowlarr-search-was-removed-170)) | ABS only |
 | [Watching series and authors](Watching-Series-and-Authors) | New books of the series and authors you follow go on the wanted list automatically | Missing books / wanted list |
 | [Notifications](Notifications) | Discord, email, Gotify, LunaSea, ntfy, Pushbullet, Pushover, Slack, Telegram, webhooks or Apprise, for imports, reviews, errors, finished runs and new books; set up and tested in **Settings → Notifications** | An agent |
-| [API for scripts](API) | Everything the web UI does, over a small JSON API with tokens | |
+| [API for scripts](API) | Everything the web UI does, over a small JSON API. **Settings → Connections** gives each app its own key, with ready-to-paste setups for Homepage, Home Assistant and Uptime Kuma (`/api/summary`) | |
 
 ## How it stays safe
 

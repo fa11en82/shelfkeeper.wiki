@@ -7,7 +7,7 @@
 3. Delete or comment out the examples you don't want: collections, overlays, cleanup rules.
 4. Click **Validate**. It checks the config without saving and names the setting that has a problem.
 5. Click **Save**. The previous version is kept as `config.yml.bak`.
-6. Go to the **Dashboard**, leave **Dry run** ticked, and click **Run**.
+6. Open **Runs & jobs**, leave **Dry run** (top bar) ticked, and click **Run**.
 7. Read the **Log**. Every change it would make is listed as `[dry-run] ...`. Nothing in ABS or on disk has changed.
 
 Repeat until the log shows what you want.
@@ -28,6 +28,6 @@ Repeat until the log shows what you want.
    Those steps then leave the main run. Intake has its own `interval_minutes`, so it can't be listed.
 
    Instead of times, a step can be `manual` (it runs only when you start it: **Run now** on its job, or `--only STEP`) or `run` (it stays in the main run). **Metadata and folders are `manual` by default**, and they only change the books and folders you point them at (see [Metadata](Metadata) and [Folder correction](Folder-Correction)). New downloads that intake files are still put in the right place straight away.
-3. To try one live run first, untick **Dry run** on the Dashboard and click **Run**.
+3. To try one live run first, untick **Dry run** in the top bar and click **Run** on **Runs & jobs**.
 
 Each run goes through the steps in this order: **intake → metadata → folders → files → collections → covers → missing → search**. A step runs only if its section is in the config. Intake also runs on its own every few minutes (see [Intake: importing downloads](Intake)).

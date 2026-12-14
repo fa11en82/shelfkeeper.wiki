@@ -9,7 +9,7 @@ shelfkeeper can tell you when something happens. The easiest way to set it up is
 | Type | Sent when |
 |---|---|
 | `import` | Intake put a download in the library (one message per check, listing every book). |
-| `review` | A download, or a book in the review folder, is waiting under **Needs review** on the Dashboard. |
+| `review` | A download, or a book in the review folder, is waiting for review (Downloads or Folders page). |
 | `error` | A run, or the intake check, logged an error. The message holds the first 10 error lines. A config that stops loading is reported too, to the agents of the last config that worked. |
 | `run` | A run finished, with how long it took and its result. Not sent for the 10-minute intake check. |
 | `missing` | A book you don't have appeared in one of your series (see [Missing books in your series](Missing-Books)). Not sent for what the first check finds. |

@@ -2,35 +2,45 @@
 
 # The web UI
 
-**Dashboard**
-- **Status**: what's running now, the last run and its result, the next scheduled run, and whether the config is in dry-run mode.
-- **Needs review**: appears only when intake has a download for you to decide on (see [After the import, and reviews](Intake#after-the-import-and-reviews)).
-- **Run now**: choose steps, a library, and dry run or live, then **Run**. Steps that run on command only (**metadata** and **folders**, unless you changed them) start unticked. Metadata and folder correction only touch the books and folders you point them at: use **Fix metadata** and **Fix folders** for that. Only one run happens at a time. Starting one while another is running is refused.
-- **Needs review**: downloads intake left for you, and books waiting in the review folder (`_unorganized`) with the reason; **Fix folder…** and **Dismiss** for those (see [Folder correction](Folder-Correction)).
-- **Fix metadata**: matching and cleanup for the books you list, one folder per line, relative to the library folder (`Frank Herbert/Dune`) or as a full path. **Missing details** fills in the books missing an ASIN (or whatever `when_missing` lists); **Author fixes** the books your `authors` rules would change (see [Co-authors: who the book belongs to](Metadata#co-authors-who-the-book-belongs-to)). **Preview** writes what would change to the log, **Update** does it (see [Metadata](Metadata)).
-- **Fix folders**: folder correction for the folders you list, one per line, relative to the library folder (`Wicked [B002V8N45C]`, `Star Wars Saga`) or as a full path. **No author folder** fills in the book folders that sit straight in the library folder. **Preview** writes the moves to the log, **Move** does them (see [Folder correction](Folder-Correction)).
-- **Undo**: **Undo last folder moves** and **Restore original covers**. Both follow the Dry run switch.
+A menu on the left opens a page per function (1.13.0). Each page has its own address (`/#metadata`), so it can be bookmarked. The **Dry run** switch in the top bar applies to every manual action (Run, Update, Move, Apply, Undo…); it starts as `settings.dry_run` says.
+
+**Overview**: the status of everything at a glance.
+- **Audiobookshelf** (reachable or not, checked once a minute), **Config** (valid, dry run or live) and **Now** (what's running, or the next scheduled run).
+- A card per function: **green** when it works and has had no error in the last 24 hours, **red** when it has (with the latest error), **grey** when it isn't set up. Counts show what's waiting for you: downloads to review, match suggestions, books in the review folder, wanted books… Click a card to open its page.
+- Counters for collections, covers, matches, folder moves and imported downloads.
+
+Every function page starts with the same status line, the function's errors from the last 24 hours with **Clear errors** (it turns green again until the next error; errors stay in the log and in `config/state/errors.json` for 7 days), and **Run … now** for steps that run on their own.
+
+**Downloads (intake)**: **Pending downloads** (1.16.0), what your download client has in the intake category that isn't in the library yet, updated every 15 seconds while the page is open:
+- **downloading** with its progress, speed and time left; **stalled** (no peers sending) or **error** (the client reports one, such as missing files) when it's stuck;
+- **waiting** once it's finished but can't go in yet: not in the download folder here yet (your sync hasn't brought it), still syncing, or files changed in the last few minutes (`settle_minutes`);
+- **ready**: goes in on the next download check (every `interval_minutes`; **Run intake now** checks at once).
+
+It reads the client named in `intake.client` (qBittorrent, Transmission, Deluge, rTorrent, SABnzbd, NZBGet; SABnzbd and NZBGet show their queue too). With a watch folder there's no progress to show, only waiting and ready. Downloads already imported, sent to review or ignored aren't listed.
+
+Below it: **Waiting for review**, the downloads intake left for you (see [After the import, and reviews](Intake#after-the-import-and-reviews)), and **Downloads**, every download it looked at, what it decided and where the book went.
+
+**Metadata**: **Match suggestions** (see [Metadata](Metadata)), **Fix metadata** (matching and cleanup for the books you list, one folder per line, relative to the library folder like `Frank Herbert/Dune` or as a full path; **Missing details** lists the books missing an ASIN, or whatever `when_missing` lists, and those matched to an edition of the wrong length; **Author fixes** the books your `authors` rules would change, see [Co-authors: who the book belongs to](Metadata#co-authors-who-the-book-belongs-to); **Preview** writes what would change to the log, **Update** does it) and **No match found**.
+
+**Folders**: **Review folder**, the books waiting in `_unorganized` with **Fix folder…**, **Compare…** and **Dismiss** (see [Folder correction](Folder-Correction)); **Fix folders** (the folders you list, one per line; **No author folder** fills in the book folders that sit straight in the library folder; **Preview** / **Move**); **Folder moves**, every move from → to; **Undo last folder moves**.
+
+**Files**, **Collections** (the collections shelfkeeper created or adopted), **Covers** (**Restore original covers**) and **Missing books** (the books of your series you don't have yet, with **Want**; see 15).
+
+**Wanted**: **Find a book** (search Audible by title, author or series and choose what to add; **Library** picks which of your libraries the book is for) and the books you want, from that search, missing books, watched series and authors, or added by hand, with **Skip** and **Remove** (see [The wanted list and watching series and authors](Wanted-List)). **Bulk import**: import from a folder (see [Bulk import](Bulk-Import)). Notifications are under **Settings** (1.14.2); the dot next to **Settings** in the menu shows their status.
+
+**Runs & jobs**
+- **Now**: what's running, the last run and its result, the next scheduled run, the mode, Audiobookshelf and the config.
+- **Run now**: choose steps and a library, then **Run**. Steps that run on command only (**metadata** and **folders**, unless you changed them) start unticked; those only touch the books and folders you point them at (the Metadata and Folders pages). Only one run happens at a time.
 - **Jobs**: every scheduled job: the main run, steps on their own schedule (`step_schedules` below), steps that run on command only and the download check. Each shows when it runs, its next and last run, **Run now** and **Pause** (on-command jobs have only **Run now**). A paused job skips its schedule until you resume it, also after a restart (kept in `config/state/jobs.json`).
-- **Log**: streams live. Untick **Follow** to scroll back. Type in the filter box, or pick **Warnings and errors** or **Errors only**, to show only matching lines; **Search all logs** (or Enter) searches the log files too, back to before the last restart, and **Back to live log** returns.
+
+**Log**: streams live. Untick **Follow** to scroll back. Type in the filter box, or pick **Warnings and errors** or **Errors only**, to show only matching lines; **Search all logs** (or Enter) searches the log files too, back to before the last restart, and **Back to live log** returns.
 
 **Config**: edit `config.yml` in the browser. Ctrl+S saves. A saved config applies on the next run, and schedule changes apply straight away.
-
-**Import**: bulk import from a folder (see [Bulk import](Bulk-Import)).
-
-**Wanted**: the books you want, from missing books, watched series and authors, or added by hand, when each was added, and **Skip** and **Remove** (see [The wanted list and watching series and authors](Wanted-List)).
-
-**History**
-- Counters for collections, covers, matches, folder moves and imported downloads.
-- **Downloads (intake)**: every download intake looked at, what it decided and where the book went.
-- **Folder moves**: every move, from → to.
-- **No match found**: books no metadata provider matched.
-- **Managed collections**: collections shelfkeeper created or adopted.
-- **Missing from your series**: the books you don't have yet, with **Want** (see [Missing books in your series](Missing-Books) and [The wanted list and watching series and authors](Wanted-List)).
 
 **Settings** (1.10.0) has four sections along the top:
 - **General**: **Dry run**, **Run times**, **Run on start** and the ABS request timeout, as switches and fields. **Save changes** writes them into `settings:` in config.yml; the rest of the file, comments included, is left as it is, and the previous version goes to `config.yml.bak`. Below them, **Appearance** sets the theme: **Light**, **Dark** or **Match system** (the default), saved in your browser; the sun/moon button at the top right switches too.
 - **Notifications**: one page per agent (Discord, Email, Gotify, LunaSea, ntfy, Pushbullet, Pushover, Slack, Telegram, Webhook, Apprise). Each has **Enable agent**, its settings, the **Notification types** it gets, **Save changes**, **Test** (sends a test with what's in the form, before saving) and **Remove**. A green dot in the list marks an enabled agent, orange a disabled one. **Test all saved agents** sends one message to every enabled agent in config.yml. See 14.
-- **API tokens**: create and revoke tokens for scripts (see [API for scripts](API)).
+- **Connections** (1.17.0; was API tokens): the apps that connect to shelfkeeper (Homepage, Home Assistant, Uptime Kuma, your scripts), each with its own key, when it last connected, and **Remove**. Adding one shows a ready-to-paste example for that app. Below it, the **API** card: how to send the key and the main endpoints (see [API for scripts](API)). `/#connections` opens it.
 - **About**: the version, the config file in use, and links to the wiki, changelog, source and image.
 
 Libraries, intake, authors and the other per-library settings stay on the **Config** tab.

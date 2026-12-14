@@ -193,7 +193,7 @@ What happens to each download that isn't already one `.m4b`:
 4. **Tags and cover.** The m4b gets the title, author(s), and the cover (a `cover.jpg`/`folder.jpg` in the download, or the first file's embedded picture). ABS reads them on its scan.
 5. **Check.** The m4b is written under a temporary name, its length is checked against the files', and only then does the book folder get its real name. There must be free space for it first.
 
-If anything goes wrong (a damaged file, no ffmpeg, a timeout), the book is imported **as it is**, and the log, the History tab and the notification say why. Nothing is lost; ABS's **merge into one m4b** ([Merge into one m4b](Audio-Files#merge-into-one-m4b)) can still do it later.
+If anything goes wrong (a damaged file, no ffmpeg, a timeout), the book is imported **as it is**, and the log, the Downloads page and the notification say why. Nothing is lost; ABS's **merge into one m4b** ([Merge into one m4b](Audio-Files#merge-into-one-m4b)) can still do it later.
 
 The log shows what was done, e.g.:
 ```
@@ -212,7 +212,7 @@ A dry run shows the same line as `would convert: ...` without writing anything.
 
 After a book is safely in the library, the download gets its tags and moves to `category`, as far as the client supports it (see the table in 7.2; what a client can't do is skipped with a note in the log). With qBittorrent's Automatic Torrent Management on, the category change also moves its files to that category's folder, which takes them out of the synced download folder. If the client can't be reached, this is retried on the next check.
 
-**Needs review.** Intake never overwrites anything. A download waits on the Dashboard under **Needs review** when:
+**Needs review.** Intake never overwrites anything. A download waits on the **Downloads (intake)** page under **Waiting for review** when:
 
 - the book is already in the library: the target folder exists, or a folder with the same name is anywhere in that author's folder;
 - the download has no audio files.
@@ -235,7 +235,7 @@ Nothing is copied, and the download stays in its category, untouched. Choose one
 ## Trying it
 
 1. Uncomment the `intake:` section in the config and fill it in. Keep `dry_run: true`.
-2. On the Dashboard, tick only **intake** and click **Run**.
+2. On **Runs & jobs**, tick only **intake** and click **Run** (or **Run intake now** on the Downloads page).
 3. The log shows each download and what would happen to it, for example:
    ```
    [Audiobooks] intake: 'Some Book' authors: Audible Jane Doe; files Jane Doe

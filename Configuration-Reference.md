@@ -63,6 +63,7 @@ Rules for books with more than one author. Used by metadata cleanup (the author 
 | `anthology` | none | `{ min_authors: 5, folder: Anthologies }`: books with at least that many authors go in that folder (`true` uses these defaults) |
 | `unclear` | `review` | With `main_author: library`, when no co-author stands out: `review` (wait in the review folder) or `first` |
 | `keep_current` | `true` | A book already in one of its authors' folders (or a folder named for all of them) keeps that author as the lead and stays there. Series/franchise folders aren't author folders. `never_main` and `primary` still win (1.9.2) |
+| `franchises` | `{}` | `Folder: [words]` (1.15.0), e.g. `Star Wars Saga: [Star Wars]`: a franchise's own folder, whoever wrote the book. Books already in it stay put and keep their authors; a new book whose series or title contains one of the words (whole words), or one of whose authors is one, is filed there. Checked before every other author rule |
 
 ## metadata
 

@@ -5,7 +5,7 @@
 Renames book folders into one layout, by default `Author/Series/01 - Title`. **It only touches the folders you point it at**: renaming books already in your library changes paths that other tools (players, backups, scripts) may rely on, so nothing is renamed on a schedule or across the whole library unless you choose that.
 
 1. Mount the library into shelfkeeper with **the same host folder and the same container path** as in your ABS container. If the paths differ, set `folders.path_map` (`ABS path: container path`).
-2. On the Dashboard, under **Fix folders**, list the folders to fix, one per line: relative to the library folder (`Wicked [B002V8N45C]`) or a full path. A folder can hold many books (`Star Wars Saga` fixes every book inside it). **No author folder** fills in every book folder that sits straight in the library folder, with no author folder above it.
+2. On the **Folders** page, under **Fix folders**, list the folders to fix, one per line: relative to the library folder (`Wicked [B002V8N45C]`) or a full path. A folder can hold many books (`Star Wars Saga` fixes every book inside it). **No author folder** fills in every book folder that sits straight in the library folder, with no author folder above it.
 3. Click **Preview** and read the `move A -> B` lines in the log. Remove any folder you want left alone.
 4. Click **Move**. Each run moves at most `max_moves_per_run` folders; click again for the next batch.
 
@@ -15,7 +15,7 @@ To check **every** book instead, as before 1.4.0, set `folders.scope: library`. 
 
 Books with more than one author go under the first author Audiobookshelf lists, unless the library has `authors` rules (see [Co-authors: who the book belongs to](Metadata#co-authors-who-the-book-belongs-to)): then they decide, the same way intake does.
 
-**The review folder.** Some books can't be filed without you. They go to `review_folder` (default `_unorganized`, the same folder intake uses for unknown authors) and show up on the Dashboard under **Needs review**, with the reason:
+**The review folder.** Some books can't be filed without you. They go to `review_folder` (default `_unorganized`, the same folder intake uses for unknown authors) and show up on the **Folders** page under **Review folder**, with the reason:
 
 - **no author**: the book has no author in Audiobookshelf;
 - **co-authors: unclear which one leads** (see [Co-authors: who the book belongs to](Metadata#co-authors-who-the-book-belongs-to), `unclear: review`);

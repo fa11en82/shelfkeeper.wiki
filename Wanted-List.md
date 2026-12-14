@@ -2,7 +2,19 @@
 
 # The wanted list
 
-The **Wanted** tab lists the books you want, so you can get them however you like. shelfkeeper doesn't search for or download them (see [Why Prowlarr search was removed (1.7.0)](Wanted-List#why-prowlarr-search-was-removed-170) for why). Add a book there by title and author (an ASIN helps), with **Want** next to a missing book on the History tab, or let `want_missing: true` put every missing book on it. Watched series and authors ([Watching series and authors](Watching-Series-and-Authors)) add theirs too.
+The **Wanted** page lists the books you want, so you can get them however you like. shelfkeeper doesn't search for or download them (see [Why Prowlarr search was removed (1.7.0)](Wanted-List#why-prowlarr-search-was-removed-170) for why). Books get on the list from the page's **Find a book** search (below), with **Want** next to a missing book on the Missing books page, or with `want_missing: true` (every missing book). Watched series and authors ([Watching series and authors](Watching-Series-and-Authors)) add theirs too.
+
+**Find a book** searches Audible's public catalog. Nothing is added until you choose:
+
+- **Library**: the shelfkeeper library the book is for. The list holds the libraries in your config (`libraries:`), so with one library it has one entry. The library decides which books count as already in the library, and which Audible region and language are searched: `audible_region` and `language` from the library's `watch:` or `missing:` section, otherwise `us` and English.
+- **Title**, **Author** or **Series**, then the search words and **Search** (or Enter):
+  - **Title**: Audible's title search, best match first.
+  - **Author**: the author's books, newest first. Audible mixes every language into an author's books; only the library's language is shown.
+  - **Series**: the series whose name matches (up to 3; "The Mistborn Saga" is found by "Mistborn"), every book of each in series order.
+- Each result shows its author, series and number, narrator, release date and length, and links to the book on Audible. Podcasts, other languages and abridged editions (when the unabridged one is there) are left out.
+- A book you have shows **in the library**, one already listed shows **on the wanted list**; **Hide books I have** (on by default) hides the first kind.
+- **Want** puts one book on the list; **Want all shown** puts every shown book you don't have and haven't listed (after a confirmation). Books not out yet go on as **not out yet**.
+- **Not on Audible? Add a book by hand** opens the old form: title and author, an ASIN if you have one.
 
 The **search** step runs last in each run (or on its own times with `settings.step_schedules: { search: "04:00" }`). Despite its name it searches nothing: it adds watched books and (with `want_missing`) missing books to the list, and keeps each entry's status up to date:
 
