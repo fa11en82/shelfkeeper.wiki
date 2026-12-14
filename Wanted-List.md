@@ -2,7 +2,7 @@
 
 # The wanted list
 
-The **Wanted** page lists the books you want, so you can get them however you like. shelfkeeper doesn't search for or download them (see [Why Prowlarr search was removed (1.7.0)](Wanted-List#why-prowlarr-search-was-removed-170) for why). Books get on the list from the page's **Find a book** search (below), with **Want** next to a missing book on the Missing books page, or with `want_missing: true` (every missing book). Watched series and authors ([Watching series and authors](Watching-Series-and-Authors)) add theirs too.
+The **Wanted** page lists the books you want, so you can get them however you like. shelfkeeper doesn't search for or download them (see [Why Prowlarr search was removed (1.7.0)](Wanted-List#why-prowlarr-search-was-removed-170) for why). Books get on the list from the page's **Find a book** search (below), with **Want** on the Suggestions page, or with `want_missing: true` (every missing book). Watched series and authors ([Watching series and authors](Watching-Series-and-Authors)) add theirs too.
 
 **Find a book** searches Audible's public catalog. Nothing is added until you choose:
 
@@ -14,6 +14,7 @@ The **Wanted** page lists the books you want, so you can get them however you li
 - Each result shows its author, series and number, narrator, release date and length, and links to the book on Audible. Podcasts, other languages and abridged editions (when the unabridged one is there) are left out.
 - A book you have shows **in the library**, one already listed shows **on the wanted list**; **Hide books I have** (on by default) hides the first kind.
 - **Want** puts one book on the list; **Want all shown** puts every shown book you don't have and haven't listed (after a confirmation). Books not out yet go on as **not out yet**.
+- **Want series** (1.18.0), next to a book's series: lists every book of that series in order and asks whether to put the ones you don't have and haven't listed on the list. A book in several series (Audible files *The Final Empire* under both *The Mistborn Saga* and *The Cosmere*) has one button per series, named after it. **Back to results** returns to your search. To get the series' later books automatically, watch it as well ([Watching series and authors](Watching-Series-and-Authors)).
 - **Not on Audible? Add a book by hand** opens the old form: title and author, an ASIN if you have one.
 
 The **search** step runs last in each run (or on its own times with `settings.step_schedules: { search: "04:00" }`). Despite its name it searches nothing: it adds watched books and (with `want_missing`) missing books to the list, and keeps each entry's status up to date:
@@ -41,3 +42,21 @@ What changed for you:
 - shelfkeeper never adds downloads to a client any more: it only reads the intake category and, after an import, tags or moves the download.
 
 If you want automatic searching, use a tool that you have checked against your trackers' rules yourself, and point its downloads at the intake category: intake files them as before.
+
+## Release calendar (1.18.0)
+
+The **Calendar** page, under Downloads in the menu, shows every book on the wanted list on its release day (Audible's date), coloured the way Sonarr and Radarr colour episodes and films:
+
+| Colour | Means |
+|---|---|
+| blue | not out yet |
+| red | out, but not in the library yet |
+| green | in the library |
+| grey, struck through | skipped |
+
+- **Month** (the default) shows the month as a grid of weeks; **Week** shows one week with each book's author, series and status; **Year** shows twelve small months with each release day coloured (red wins over blue, blue over green), and clicking a month opens it. **‹** and **›** step through the weeks, months or years and **Today** goes back. The view you pick is remembered in your browser.
+- The line above the calendar counts the period's books by status and names the next book to come out.
+- On a phone, the week and month are shown as a list of days.
+- Books without a release date (added by hand, for example) aren't on the calendar.
+
+**In your phone's calendar.** Under **Settings → Connections**, add a **Calendar app** connection and subscribe to the address it shows (`…/api/wanted/calendar.ics?key=sk_...`): Google Calendar (*Other calendars → From URL*), Apple Calendar (*File → New Calendar Subscription*), Outlook (*Add calendar → Subscribe from web*), Thunderbird (*New Calendar → On the Network*). Each book is an all-day event on its release day; books out but not in the library yet start with ●, books in the library with ✓, and skipped books are left out. Calendar apps fetch it every few hours. Google and Outlook fetch it from their own servers, so they need the address shelfkeeper has on the internet (through your reverse proxy); Apple Calendar and Thunderbird can use your home address while you're at home. The key in the address only opens this feed and can't change anything; **Remove** the connection to cut it off.

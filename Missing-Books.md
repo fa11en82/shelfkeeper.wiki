@@ -2,7 +2,17 @@
 
 # Missing books in your series
 
-Lists the books of your series that aren't in the library yet, including ones that are announced but not out, using Audible's public catalog. It's the last step of a run, and the list is on the **History** tab, with a link to each book on Audible.
+The **Suggestions** page (1.19.0; it replaces the Missing books page, and `/#missing` still opens it) suggests what to get next, from Audible's public catalog. Pick the library at the top if you have more than one. Every suggestion has **Want** (onto the wanted list, source `suggestion`) and **Dismiss** (never suggested again; **Show N dismissed again** brings them back). Books you have or have on the wanted list are never suggested; nor are other languages, podcasts or abridged editions.
+
+- **Continue your series**: the next books of your series you don't have and haven't listed (the missing-books report below, for libraries with a `missing:` section), with **Want all** per series.
+- **Listeners also enjoyed**: Audible's "listeners also enjoyed" titles for up to 24 of your books: your most recent downloads first (intake's history), then your newest books. Each is scored by how many of your books point to it (downloads from the last 90 days count three times, other downloads and books added in that time twice), plus a bonus when it's in your top genres (from your books' genres, weighted the same way) or by an author you have. It shows the genres that matched and which of your books it came from. The top 12 are shown; **Show all** shows up to 40.
+- **More from your authors**: for the 10 authors you have the most books by, their other books, newest first (from Audible's "by the same author"). Anthologies they only contributed to, and books where they're only credited for an introduction or translation, are left out. **Want all** per author.
+
+Suggestions are rebuilt by the **missing** step of a run at most once a day (about 35 catalog requests per library), also in dry run, since they only read Audible's catalog; **Rebuild suggestions** does it at once. They're kept in `state.json` under `suggestions`.
+
+## Missing books in your series
+
+Lists the books of your series that aren't in the library yet, including ones that are announced but not out, using Audible's public catalog. It's part of the missing step of a run, and the list is under **Continue your series** on the Suggestions page, with a link to each book on Audible.
 
 ```yaml
     missing:

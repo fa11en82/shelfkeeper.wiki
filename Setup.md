@@ -246,6 +246,6 @@ Everything else is optional; add a section to the config when you want it. Each 
 
 - [Audio files](Audio-Files): merge multi-file books into one m4b, write metadata into the files' tags
 - [Bulk import](Bulk-Import): bring in a folder of audiobooks that's already on disk
-- [Missing books](Missing-Books): the books of your series you don't have yet
+- [Missing books](Home): the books of your series you don't have yet
 - [The wanted list and watching series and authors](Wanted-List)
 - [Notifications](Notifications) and an [API for scripts](API)

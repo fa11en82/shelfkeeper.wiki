@@ -4,9 +4,10 @@
 
 Everything the web UI does goes through a small JSON API under `/api/`, so scripts, cron jobs, dashboards and home automation can use it too.
 
-1. Open **Settings → Connections**, pick the app (**Homepage**, **Home Assistant**, **Uptime Kuma**, or **Script or other app**), give it a name and click **Add connection**. **Read-only** is ticked for dashboards and monitors; untick it for a script that starts runs. Copy the key: it's shown once. Only a hash of it is kept (`config/state/tokens.json`).
+1. Open **Settings → Connections**, pick the app (**Homepage**, **Home Assistant**, **Uptime Kuma**, **Calendar app**, or **Script or other app**), give it a name and click **Add connection**. **Read-only** is ticked for dashboards and monitors; untick it for a script that starts runs. Copy the key: it's shown once. Only a hash of it is kept (`config/state/tokens.json`).
    - For Homepage, Home Assistant and Uptime Kuma, the page then shows a ready-to-paste example with your address and the key: a Homepage `customapi` widget, a Home Assistant `rest` sensor, or an Uptime Kuma JSON-query monitor that goes down when shelfkeeper reports a problem.
-   - They all read `GET /api/summary`: `status` (ok, running or problem), `problems` and `problem_list`, `abs`, `mode` (dry run or live), `version`, `running`, and the counts `downloads_to_review`, `match_suggestions`, `unmatched`, `review_folder`, `wanted`, `not_out_yet`, `series_with_missing_books`.
+   - **Calendar app** (1.18.0): the page shows a subscription address for the release calendar, with the key in it ([Release calendar (1.18.0)](Wanted-List#release-calendar-1180)).
+   - Homepage, Home Assistant and Uptime Kuma read `GET /api/summary`: `status` (ok, running or problem), `problems` and `problem_list`, `abs`, `mode` (dry run or live), `version`, `running`, and the counts `downloads_to_review`, `match_suggestions`, `unmatched`, `review_folder`, `wanted`, `not_out_yet`, `series_with_missing_books`.
 2. Send it as a bearer token:
    ```bash
    curl -H "Authorization: Bearer sk_..." http://shelfkeeper:8585/api/status
@@ -14,7 +15,7 @@ Everything the web UI does goes through a small JSON API under `/api/`, so scrip
         -d '{"only": ["missing"], "dry_run": false}' http://shelfkeeper:8585/api/run
    ```
 
-A key works only on `/api/` and can't add or remove connections. A read-only key can only `GET`. Runs started with a key show up as `api (<name>): ...`. **Remove** a connection under Settings → Connections and its key stops working at once. Without `WEBUI_PASSWORD` the API is open to anyone who can reach port 8585, token or not.
+A key works only on `/api/` and can't add or remove connections. A **Calendar app** key is always read-only and works only for the release calendar (`/api/wanted/calendar.ics`), the one address where a key may also go in the address as `?key=`, because calendar apps can't send headers. A read-only key can only `GET`. Runs started with a key show up as `api (<name>): ...`. **Remove** a connection under Settings → Connections and its key stops working at once. Without `WEBUI_PASSWORD` the API is open to anyone who can reach port 8585, token or not.
 
 | Endpoint | What it does |
 |---|---|
@@ -44,7 +45,11 @@ A key works only on `/api/` and can't add or remove connections. A read-only key
 | `GET /api/folders/conflicts/compare?id=` | Compare the two copies of a book whose folder was taken (length, bitrate, codec, files, size) with a suggestion. |
 | `POST /api/folders/conflicts/resolve` | `{"id": ..., "keep": "new" / "old"}`: keep the review copy (replacing the library copy) or the library copy. |
 | `GET /api/wanted` | The wanted list. |
-| `GET /api/wanted/search?library=&by=&q=` | Search Audible's catalog for the wanted list: `by` is `title`, `author` or `series`. Each result has `asin`, `title`, `authors`, `narrators`, `series`, `sequence`, `release_date`, `runtime` (minutes), `url`, `in_library`, `on_list`, `upcoming`. |
+| `GET /api/wanted/search?library=&by=&q=` | Search Audible's catalog for the wanted list: `by` is `title`, `author` or `series`. Each result has `asin`, `title`, `authors`, `narrators`, `series`, `sequence`, `series_asin`, `series_list` (every series the book is in: `title`, `asin`, `sequence`), `release_date`, `runtime` (minutes), `url`, `in_library`, `on_list`, `upcoming`. `by=series&series=<series ASIN>&q=<name>` lists that one series (**Want series**). |
+| `GET /api/suggestions` | The Suggestions page: `libraries` (per library `built`, `genres`, `authors_top`, `seeds`, `because`, `authors`, `dismissed`) and `series` (missing books not on the wanted list). |
+| `POST /api/suggestions/refresh` | Rebuild one library's suggestions now: `{"library"}` (about half a minute). |
+| `POST /api/suggestions/dismiss`, `/undismiss` | `{"library", "asin"}` (or `"asins": [...]`): never suggest it again; `undismiss` `{"library"}` brings every dismissed one back. |
+| `GET /api/wanted/calendar.ics` | The release calendar as an iCalendar feed: one all-day event per wanted book with a release date (not out yet, out, in the library; skipped ones left out). With a Calendar app key: `?key=sk_...`. |
 | `GET /api/intake/pending` | Downloads in the intake category not in the library yet: `downloads` (`name`, `library`, `client`, `size`, `progress` 0–1, `speed`, `eta`, `status`: downloading, stalled, error, waiting or ready, `detail`), `errors` (a client that didn't answer), `every` (minutes between download checks). |
 | `POST /api/wanted` | Add a book: `{"library", "book": {"title", "authors", "asin", "series", "sequence", "release_date"}}`, or several: `{"library", "books": [...]}` (answers `added`). Optional `source` (default "added by hand"). |
 | `POST /api/wanted/skip`, `/unskip`, `/remove` | Change one entry: `{"library", "key"}` (`key` from `GET /api/wanted`). |

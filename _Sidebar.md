@@ -15,7 +15,7 @@
 - [Bulk import](Bulk-Import)
 - [Folder correction](Folder-Correction)
 - [Audio files](Audio-Files)
-- [Missing books](Missing-Books)
+- [Suggestions and missing books](Missing-Books)
 - [The wanted list](Wanted-List)
 - [Watching series and authors](Watching-Series-and-Authors)
 - [Notifications](Notifications)
