@@ -47,6 +47,15 @@ A key works only on `/api/` and can't add or remove connections. A **Calendar ap
 | `GET /api/wanted` | The wanted list. |
 | `GET /api/wanted/search?library=&by=&q=` | Search Audible's catalog for the wanted list: `by` is `title`, `author` or `series`. Each result has `asin`, `title`, `authors`, `narrators`, `series`, `sequence`, `series_asin`, `series_list` (every series the book is in: `title`, `asin`, `sequence`), `release_date`, `runtime` (minutes), `url`, `in_library`, `on_list`, `upcoming`. `by=series&series=<series ASIN>&q=<name>` lists that one series (**Want series**). |
 | `GET /api/suggestions` | The Suggestions page: `libraries` (per library `built`, `genres`, `authors_top`, `seeds`, `because`, `authors`, `dismissed`) and `series` (missing books not on the wanted list). |
+| `GET /api/collections/abs` | Every collection in ABS for your libraries: `library`, `name`, `books`, `description`, `made_by`, `rule`, `updated`. |
+| `POST /api/collections/universe`, `/remove` | `{"library", "name", "series": [...], "asin"}`: keep a universe collection; `remove` `{"library", "name"}`. |
+| `POST /api/follow`, `/api/follow/remove` | `{"library", "asin", "title"}`: follow an Audible series (its future releases go on the wanted list); `remove` `{"library", "asin"}`. `GET /api/wanted` also returns `follow` and the config's `watched` series. |
+| `GET /api/backups`, `POST /api/backups` | The backups, the schedule and `config.yml.bak`; `POST` makes one now. Password only (API keys get 403), like every `/api/backups` address. |
+| `PUT /api/backups/settings` | `{"schedule": "off\|daily\|weekly\|monthly", "time": "03:00", "weekday": 0, "day": 1, "keep": 14}` |
+| `GET /api/backups/download?name=` | A backup, `config.yml.bak` or `config.yml`, as a file. |
+| `POST /api/backups/restore`, `/delete` | `{"name"}` (a backup or `config.yml.bak`) or `{"text"}` (a file's contents): replaces `config.yml` after checking it; `delete` `{"name"}`. |
+| `GET /api/changelog` | `CHANGELOG.md` as `sections` (`version`, `date`, `body`), newest first, and the running `version`. |
+| `GET /api/logging`, `POST /api/logging` | Verbose logging: `{"verbose": true}` turns it on for 24 hours, `false` off. |
 | `POST /api/suggestions/refresh` | Rebuild one library's suggestions now: `{"library"}` (about half a minute). |
 | `POST /api/suggestions/dismiss`, `/undismiss` | `{"library", "asin"}` (or `"asins": [...]`): never suggest it again; `undismiss` `{"library"}` brings every dismissed one back. |
 | `GET /api/wanted/calendar.ics` | The release calendar as an iCalendar feed: one all-day event per wanted book with a release date (not out yet, out, in the library; skipped ones left out). With a Calendar app key: `?key=sk_...`. |

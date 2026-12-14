@@ -70,4 +70,4 @@ settings:
 - Keep tokens and passwords in `.env` and write `${VAR}`, like the ABS token; the Settings page shows `${VAR}` as it is, never the value. Failed sends are logged without the URL, because it usually holds a token.
 - Discord, ntfy, Gotify and Apprise get Markdown; Pushover, Telegram and email get HTML; Slack gets its own bold; LunaSea, Pushbullet and webhooks get plain text.
 
-Logs are in `config/logs/shelfkeeper.log`, and in `docker compose logs -f shelfkeeper`. Add `--debug` to a command-line run for more detail.
+Logs are in `config/logs/shelfkeeper.log`, and in `docker compose logs -f shelfkeeper`. For more detail, tick **Verbose** on the Log page (1.20.0): debug lines (every catalog request and decision, shown grey) go to the log and its files until you untick it, or for 24 hours at most; it lasts over a restart (`config/state/logging.json`). **Without debug lines** in the level menu hides them again. A command-line run takes `--debug` instead.

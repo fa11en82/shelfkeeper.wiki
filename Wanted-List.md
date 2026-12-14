@@ -14,7 +14,7 @@ The **Wanted** page lists the books you want, so you can get them however you li
 - Each result shows its author, series and number, narrator, release date and length, and links to the book on Audible. Podcasts, other languages and abridged editions (when the unabridged one is there) are left out.
 - A book you have shows **in the library**, one already listed shows **on the wanted list**; **Hide books I have** (on by default) hides the first kind.
 - **Want** puts one book on the list; **Want all shown** puts every shown book you don't have and haven't listed (after a confirmation). Books not out yet go on as **not out yet**.
-- **Want series** (1.18.0), next to a book's series: lists every book of that series in order and asks whether to put the ones you don't have and haven't listed on the list. A book in several series (Audible files *The Final Empire* under both *The Mistborn Saga* and *The Cosmere*) has one button per series, named after it. **Back to results** returns to your search. To get the series' later books automatically, watch it as well ([Watching series and authors](Watching-Series-and-Authors)).
+- **Want series** (1.18.0), next to a book's series: lists every book of that series in order, and a bar above them offers **Want N book(s)** (the ones you don't have and haven't listed) with **Also add future releases automatically** ticked: that follows the series ([Following series (1.20.0)](Wanted-List#following-series-1200)). A book in several series (Audible files *The Final Empire* under both *The Mistborn Saga* and *The Cosmere*) has one button per series, named after it. **Back to results** returns to your search.
 - **Not on Audible? Add a book by hand** opens the old form: title and author, an ASIN if you have one.
 
 The **search** step runs last in each run (or on its own times with `settings.step_schedules: { search: "04:00" }`). Despite its name it searches nothing: it adds watched books and (with `want_missing`) missing books to the list, and keeps each entry's status up to date:
@@ -27,6 +27,12 @@ The **search** step runs last in each run (or on its own times with `settings.st
     search:
       want_missing: false           # true = every missing book (missing:) goes on the wanted list
 ```
+
+## Following series (1.20.0)
+
+Following a series puts its **future** releases on the wanted list by themselves: books released on or after the day you followed it, and announced ones (as *not out yet*). Books already out stay as they are; use **Want series** or Continue your series for those. Follow a series with **Want series** (17, the **Also add future releases automatically** box) or **Follow** under **Follow your series** on the Suggestions page, which lists your series that are still going (a book out in the last 4 years, or one announced; up to 25 checked per build, the ones you added lately first, re-releases not counted).
+
+The followed series are under **Series you follow** on the Wanted page, with **Stop following** (books already listed stay). The search step checks each one every 3 days, also in dry run (where it only logs what it would add), and new books are notified like missing books (`missing` event). They're kept in `state.json` under `follow`. Series under `watch:` in the config ([Watching series and authors](Watching-Series-and-Authors)) are listed there too; they add every book you don't have, old ones included.
 
 ## Why Prowlarr search was removed (1.7.0)
 

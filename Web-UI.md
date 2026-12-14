@@ -37,14 +37,18 @@ Below it: **Waiting for review**, the downloads intake left for you (see [After 
 
 **Log**: streams live. Untick **Follow** to scroll back. Type in the filter box, or pick **Warnings and errors** or **Errors only**, to show only matching lines; **Search all logs** (or Enter) searches the log files too, back to before the last restart, and **Back to live log** returns.
 
-**Config**: edit `config.yml` in the browser. Ctrl+S saves. A saved config applies on the next run, and schedule changes apply straight away.
+**Settings → Config file** (1.21.0; was the Config tab): edit `config.yml` in the browser. Ctrl+S saves. A saved config applies on the next run, and schedule changes apply straight away.
 
-**Settings** (1.10.0) has four sections along the top:
+**Settings** (1.10.0) has six sections along the top:
 - **General**: **Dry run**, **Run times**, **Run on start** and the ABS request timeout, as switches and fields. **Save changes** writes them into `settings:` in config.yml; the rest of the file, comments included, is left as it is, and the previous version goes to `config.yml.bak`. Below them, **Appearance** sets the theme: **Light**, **Dark** or **Match system** (the default), saved in your browser; the sun/moon button at the top right switches too.
 - **Notifications**: one page per agent (Discord, Email, Gotify, LunaSea, ntfy, Pushbullet, Pushover, Slack, Telegram, Webhook, Apprise). Each has **Enable agent**, its settings, the **Notification types** it gets, **Save changes**, **Test** (sends a test with what's in the form, before saving) and **Remove**. A green dot in the list marks an enabled agent, orange a disabled one. **Test all saved agents** sends one message to every enabled agent in config.yml. See 14.
 - **Connections** (1.17.0; was API tokens): the apps that connect to shelfkeeper (Homepage, Home Assistant, Uptime Kuma, a calendar app, your scripts), each with its own key, when it last connected, and **Remove**. Adding one shows a ready-to-paste example for that app. Below it, the **API** card: how to send the key and the main endpoints (see [API for scripts](API)). `/#connections` opens it.
-- **About**: the version, the config file in use, and links to the wiki, changelog, source and image.
+- **Backups** (1.21.0): **Back up now**, **Download config.yml** and **Download config.yml.bak** (the config before the last save from the web UI). **Automatic backups**: off, every day, every week (a weekday) or every month (a day, 1 to 28), at a time, keeping the newest N (default 14); a scheduled backup is skipped when `config.yml` hasn't changed since the newest one. **Restore** lists `config.yml.bak` and the backups (`config/backups/`), each with **Download**, **Restore** and **Delete**, and **Restore from a file…** takes a file from your computer. A restore checks the file first, backs up the current config, and is used from the next run. API keys can't reach backups, only the password can. The schedule is in `config/state/backups.json`.
+- **Config file** (1.21.0; was the Config tab): the whole `config.yml` (see above).
+- **About**: the version, the config file in use, **This version** (the What's new window again), and links to the wiki, changelog, source and image.
 
-Libraries, intake, authors and the other per-library settings stay on the **Config** tab.
+**What's new** (1.21.0): the first time you open the web UI after an update, a window shows what changed since the version that browser last saw (each browser keeps its own; a new browser starts at the current version).
+
+Libraries, intake, authors and the other per-library settings stay in **Settings → Config file**.
 
 The UI asks for the password whenever `WEBUI_PASSWORD` is set. Don't expose port 8585 to the internet. Put it behind your reverse proxy with authentication if you need remote access.

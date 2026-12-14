@@ -49,4 +49,4 @@ When folder correction finds a book's folder already taken, the second copy wait
 Discord, email (SMTP), Gotify, LunaSea, ntfy, Pushbullet, Pushover, Slack, Telegram, any webhook (with your own JSON payload) and Apprise (100+ more). Set them up, test them and pick what each one gets in **Settings → Notifications**; they're saved under `settings.notifications` in config.yml. See [Notifications](Notifications).
 
 **Can I change settings without editing YAML?**
-The general settings (dry run, run times, run on start, timeout) and the notification agents, yes: **Settings** in the web UI. They're written into config.yml without touching the rest of the file. Libraries, intake, authors and collections are edited on the **Config** tab.
+The general settings (dry run, run times, run on start, timeout) and the notification agents, yes: **Settings** in the web UI. They're written into config.yml without touching the rest of the file. Libraries, intake, authors and collections are edited under **Settings → Config file**.

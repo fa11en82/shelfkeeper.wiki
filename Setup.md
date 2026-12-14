@@ -76,7 +76,7 @@ You need Docker with the Compose plugin (`docker compose version` prints a versi
 
 ## 3. First dry run
 
-1. Open the **Config** tab.
+1. Open **Settings → Config file**.
 2. Under `libraries:`, replace `Audiobooks` with your library name from step 1.
 3. Remove what you don't want from the examples: collections, overlays, cleanup rules. Leave `dry_run: true`.
 4. Click **Validate**, then **Save**.
@@ -180,7 +180,7 @@ Apply it: `docker compose up -d`.
 
 ## 6. Turn on intake
 
-1. On the **Config** tab, uncomment the `intake:` section under your library and fill it in. The minimum:
+1. Under **Settings → Config file**, uncomment the `intake:` section under your library and fill it in. The minimum:
    ```yaml
        intake:
          client:
@@ -218,7 +218,7 @@ would go:
 
 ## 7. Go live
 
-1. On the **Config** tab, set `dry_run: false` and save.
+1. Under **Settings → Config file**, set `dry_run: false` and save.
 2. To watch the first real run, untick **Dry run** in the top bar and click **Run** on **Runs & jobs**. Otherwise wait for the schedule
    (`settings.schedule`, default 03:00). Intake also checks on its own every `interval_minutes` (default 10).
 

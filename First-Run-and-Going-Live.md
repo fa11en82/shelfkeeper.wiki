@@ -2,7 +2,7 @@
 
 # First run and going live
 
-1. Go to the **Config** tab.
+1. Go to **Settings → Config file** (the Config tab before 1.21.0).
 2. Under `libraries:`, change `Audiobooks` to the exact name of your library in ABS. Add more libraries the same way if you have them.
 3. Delete or comment out the examples you don't want: collections, overlays, cleanup rules.
 4. Click **Validate**. It checks the config without saving and names the setting that has a problem.

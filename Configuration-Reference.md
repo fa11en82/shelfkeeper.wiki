@@ -1,6 +1,6 @@
 # Configuration reference
 
-Everything lives in `config/config.yml`. On first start shelfkeeper writes an example there, with every section explained in comments and `dry_run: true`. Edit it on the **Config** tab: **Validate** checks it without saving and names the setting that has a problem; **Save** keeps the previous version as `config.yml.bak`. An unknown key is an error, so a typo is caught instead of ignored.
+Everything lives in `config/config.yml`. On first start shelfkeeper writes an example there, with every section explained in comments and `dry_run: true`. Edit it under **Settings → Config file** in the web UI: **Validate** checks it without saving and names the setting that has a problem; **Save** keeps the previous version as `config.yml.bak`. An unknown key is an error, so a typo is caught instead of ignored.
 
 This page lists every option. The feature pages explain how each one behaves.
 

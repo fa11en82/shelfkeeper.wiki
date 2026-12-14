@@ -4,7 +4,7 @@
 
 | Log message | Cause and fix |
 |---|---|
-| `config error: ...` | The config has a mistake. **Validate** on the Config page shows where. |
+| `config error: ...` | The config has a mistake. **Validate** under **Settings → Config file** shows where. |
 | `library 'X' not found in Audiobookshelf (have: ...)` | The name under `libraries:` must match ABS exactly, including capitals. |
 | `Audiobookshelf error: ... HTTP 401` | Wrong or expired `ABS_TOKEN`. |
 | `can't see '...' inside the container` | Folder correction: the library isn't mounted at the path ABS uses. Fix the volume or `folders.path_map`. |
