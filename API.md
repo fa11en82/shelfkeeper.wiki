@@ -48,6 +48,14 @@ A key works only on `/api/` and can't add or remove connections. A **Calendar ap
 | `GET /api/wanted/search?library=&by=&q=` | Search Audible's catalog for the wanted list: `by` is `title`, `author` or `series`. Each result has `asin`, `title`, `authors`, `narrators`, `series`, `sequence`, `series_asin`, `series_list` (every series the book is in: `title`, `asin`, `sequence`), `release_date`, `runtime` (minutes), `url`, `in_library`, `on_list`, `upcoming`. `by=series&series=<series ASIN>&q=<name>` lists that one series (**Want series**). |
 | `GET /api/suggestions` | The Suggestions page: `libraries` (per library `built`, `genres`, `authors_top`, `seeds`, `because`, `authors`, `dismissed`) and `series` (missing books not on the wanted list). |
 | `GET /api/collections/abs` | Every collection in ABS for your libraries: `library`, `name`, `books`, `description`, `made_by`, `rule`, `updated`. |
+| `GET /api/lists?library=` | Your collections: hand-picked `lists` (items, pending, imported, in_abs, unsynced) and web-UI `rules`. |
+| `GET /api/lists/books?library=&q=` | Search the library for books to add. |
+| `POST /api/lists/save` | `{"library", "kind": "list"\|"rule", "name", "old_name", "description", "books" or "spec"}`: create, rename or change. |
+| `POST /api/lists/add` | `{"library", "name", "books": [{"item_id"} or {"asin", "title", "authors"}], "source"}`: books not in the library wait. |
+| `POST /api/lists/edit` | `{"library", "name", "remove": [ids], "remove_pending": [i], "move": {"id", "by"}}`. |
+| `POST /api/lists/delete` | `{"library", "name", "kind", "mode": "delete"\|"forget"}`. |
+| `POST /api/lists/import` | Import your ABS collections now; `{"again": [names]}` imports forgotten ones again. |
+| `POST /api/collections/preview` | `{"library", "name", "spec"}`: the books a rule would hold. |
 | `POST /api/collections/universe`, `/remove` | `{"library", "name", "series": [...], "asin"}`: keep a universe collection; `remove` `{"library", "name"}`. |
 | `POST /api/follow`, `/api/follow/remove` | `{"library", "asin", "title"}`: follow an Audible series (its future releases go on the wanted list); `remove` `{"library", "asin"}`. `GET /api/wanted` also returns `follow` and the config's `watched` series. |
 | `GET /api/backups`, `POST /api/backups` | The backups, the schedule and `config.yml.bak`; `POST` makes one now. Password only (API keys get 403), like every `/api/backups` address. |

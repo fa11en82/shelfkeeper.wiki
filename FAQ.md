@@ -36,5 +36,8 @@ Yes, with a Calibre library run by Calibre-Web Automated: library checks, ebook 
 **Can I pick covers from my own folder of artwork?**
 Yes: add the folder as an artwork source on the **Covers & artwork** page, **Scan sources**, then set the matches you like or match images by hand. See [Covers, artwork and overlays](Covers-and-Overlays).
 
+**Can I make collections without editing the config?**
+Yes, on the **Collections** page: your Audiobookshelf collections are imported there to edit (changes made in ABS still count), and you can make hand-picked collections or rule collections with a form and a preview. **+ Collection** on the Wanted list and Suggestions adds a book; one you don't have yet joins when it arrives. See [Collections](Collections#your-collections-made-in-the-web-ui-1240).
+
 **Something went wrong. Where do I look?**
 The **Log** page (filter it to errors), the **Overview** page (a red function has recent errors), or `config/logs/shelfkeeper.log`. Most messages are explained in [Troubleshooting](Troubleshooting). If that doesn't help, [open an issue](https://github.com/fa11en82/shelfkeeper/issues) with the log lines (remove any tokens or addresses first).

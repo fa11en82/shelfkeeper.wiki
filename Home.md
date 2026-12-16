@@ -25,7 +25,7 @@ Each feature runs only when its section is in the config, so you can start with 
 | Feature | What it does | Needs |
 |---|---|---|
 | [Metadata](Metadata) | Matches books that are missing data with ABS's own providers (Audible, Google and others), then tidies genres, author and narrator spellings, initials, series names, language codes and title junk | ABS only |
-| [Collections](Collections) | Rule-based collections (`Recently Added`, `Quick Listens`, genre + decade...) and automatic ones (one per series, author, narrator, decade...), kept in sync | ABS only |
+| [Collections](Collections) | Rule-based collections (`Recently Added`, `Quick Listens`, genre + decade...) and automatic ones (one per series, author, narrator, decade...), kept in sync; or keep them in the web UI: your ABS collections imported to edit, hand-picked and rule collections, books added from the Wanted list and Suggestions | ABS only |
 | [Covers, artwork and overlays](Covers-and-Overlays) | Pick covers from your own artwork folders (local or a mounted NAS share), matched to your audiobooks and ebooks, or by hand; custom covers by ASIN; badges drawn on covers: series number, NEW, runtime, ABRIDGED, or your own PNGs | ABS only; CWA login for ebook covers |
 | [Intake](Intake) | Watches a download client category or a watch folder and files each finished download into the right author (and series) folder | Download client, folders mounted |
 | [Bulk import](Bulk-Import) | Scans a folder of audiobooks already on disk, shows where each would go, imports the ones you tick | Folders mounted |

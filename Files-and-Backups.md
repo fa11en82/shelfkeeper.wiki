@@ -9,7 +9,8 @@ config/
   assets/                 custom covers: assets/<Library name>/<ASIN, ISBN, item id, "Author - Title" or "Title">.jpg
   overlays/               your own PNG badges (optional)
   state/
-    state.json            what shelfkeeper manages: collections it owns, covers it changed, matches, imported
+    state.json            what shelfkeeper manages: collections it owns, your collections made or imported in
+                          the web UI (hand-picked books, waiting books, web-UI rules), covers it changed, matches, imported
                           downloads (audiobooks and ebooks), merges, embed fingerprints, missing books, the
                           wanted list, the last ebook library check
     moves.jsonl           every folder move, for "Undo last folder moves"
