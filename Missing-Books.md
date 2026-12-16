@@ -1,6 +1,6 @@
 <!-- GENERATED from docs/ by build_wiki.py: edit docs/GUIDE.md or docs/SETUP.md in the repo, not this page -->
 
-# Missing books in your series
+# Suggestions and missing books
 
 The **Suggestions** page (1.19.0; it replaces the Missing books page, and `/#missing` still opens it) suggests what to get next, from Audible's public catalog. Pick the library at the top if you have more than one. Every suggestion has **Want** (onto the wanted list, source `suggestion`) and **Dismiss** (never suggested again; **Show N dismissed again** brings them back). Books you have or have on the wanted list are never suggested; nor are other languages, podcasts or abridged editions.
 

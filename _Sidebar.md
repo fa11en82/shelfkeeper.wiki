@@ -10,7 +10,7 @@
 **Features**
 - [Metadata](Metadata)
 - [Collections](Collections)
-- [Covers and overlays](Covers-and-Overlays)
+- [Covers, artwork and overlays](Covers-and-Overlays)
 - [Intake](Intake)
 - [Bulk import](Bulk-Import)
 - [Folder correction](Folder-Correction)
@@ -18,6 +18,7 @@
 - [Suggestions and missing books](Missing-Books)
 - [The wanted list](Wanted-List)
 - [Watching series and authors](Watching-Series-and-Authors)
+- [Ebooks (CWA)](Ebooks)
 - [Notifications](Notifications)
 - [API for scripts](API)
 

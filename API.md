@@ -62,3 +62,14 @@ A key works only on `/api/` and can't add or remove connections. A **Calendar ap
 | `GET /api/intake/pending` | Downloads in the intake category not in the library yet: `downloads` (`name`, `library`, `client`, `size`, `progress` 0–1, `speed`, `eta`, `status`: downloading, stalled, error, waiting or ready, `detail`), `errors` (a client that didn't answer), `every` (minutes between download checks). |
 | `POST /api/wanted` | Add a book: `{"library", "book": {"title", "authors", "asin", "series", "sequence", "release_date"}}`, or several: `{"library", "books": [...]}` (answers `added`). Optional `source` (default "added by hand"). |
 | `POST /api/wanted/skip`, `/unskip`, `/remove` | Change one entry: `{"library", "key"}` (`key` from `GET /api/wanted`). |
+| `GET /api/ebooks` | The Ebooks page: `configured`, `library`, `checks` (the last library check: `books`, `authors`, `formats`, `counts` and up to 500 rows per list: `dead`, `missing_files`, `unlisted`, `duplicates`, `no_author`, `junk_titles`) and `downloads` (ebook intake). |
+| `GET /api/ebooks/pending` | Downloads in the ebook category not handed to CWA yet. |
+| `GET /api/artwork` | The artwork part of the Covers page: `sources` (`name`, `path`, `visible`, `images`), the last scan (`at`, `images`, `matches`: `src`, `rel`, `target`, `kind`, `library`, `id`, `title`, `authors`, `how`, `status` new/applied/dismissed; `unmatched` images) and `applied`. |
+| `POST /api/artwork/scan` | Scan the sources and match them to your books (a background job). |
+| `POST /api/artwork/apply` | Set covers: `{"pairs": [{"src", "rel", "target"}], "dry_run"}` (`target` from a match, or `GET /api/artwork/books`). |
+| `POST /api/artwork/remove` | `{"targets": [...]}`: put back the covers from before. |
+| `POST /api/artwork/dismiss` | `{"pairs": [...], "undo": false}`. |
+| `GET /api/artwork/books?q=`, `GET /api/artwork/images?q=` | Search the books and the source images of the last scan. |
+| `GET /api/artwork/image?src=&rel=&w=` | A source image (a thumbnail `w` pixels wide; `full=1` for the file). `GET /api/artwork/cover/audio/<item id>`, `/cover/ebook/<book id>`: the cover now. |
+| `PUT /api/artwork/sources` | `{"sources": [{"name", "path"}]}`: set `settings.artwork_sources`. |
+| `POST /api/ebooks/resolve` | An ebook download waiting for review: `{"hash", "action"}` with `keep`, `retry` or `ignore`. |

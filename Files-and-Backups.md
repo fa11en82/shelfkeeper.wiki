@@ -10,9 +10,13 @@ config/
   overlays/               your own PNG badges (optional)
   state/
     state.json            what shelfkeeper manages: collections it owns, covers it changed, matches, imported
-                          downloads, merges, embed fingerprints, missing books, the wanted list and grabs
+                          downloads (audiobooks and ebooks), merges, embed fingerprints, missing books, the
+                          wanted list, the last ebook library check
     moves.jsonl           every folder move, for "Undo last folder moves"
-    originals/            the original of every cover it changed
+    originals/            the original of every cover it changed (originals/ebooks/: ebook covers set from the artwork page)
+    artwork.json          covers set from the artwork sources, and dismissed matches
+    artwork-scan.json     the last artwork scan (rebuilt by Scan sources)
+    artwork-replaced/     asset images set aside when an artwork cover replaced one of the same name
     jobs.json             paused scheduled jobs
     tokens.json           API tokens (only a hash of each)
   logs/
@@ -33,6 +37,7 @@ Stop the container, or make sure no run is going, for a consistent copy of `stat
 ## What isn't here
 
 - Your books, metadata and collections live in Audiobookshelf. Back ABS up as well (its `config` and `metadata` folders).
+- Ebooks live in the Calibre library that CWA runs; shelfkeeper only reads it.
 - The originals of merged books and of files with embedded metadata are in **ABS's** `metadata/cache/items/<item id>` folder until you purge ABS's cache.
 
 ## Moving to another machine

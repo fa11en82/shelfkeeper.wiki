@@ -28,25 +28,13 @@ Yes. Intake waits until a sync tool such as Syncthing has copied a download comp
 Audible names it too differently for shelfkeeper to be sure, or no book of it has an ASIN. Rename the series in ABS to Audible's name, match the books ([Metadata](Metadata)), or watch the series by its Audible link. See [Missing books](Missing-Books).
 
 **Can it download books automatically?**
-No, not since 1.7.0. shelfkeeper was written with AI help, and some private trackers (MyAnonamouse's rule 1.7, for one) forbid AI-written tools from touching their sites, even through Prowlarr, on pain of a permanent ban. So Prowlarr search and grabbing were removed, and shelfkeeper never contacts indexers or trackers or adds downloads to your client. It keeps a wanted list and watches series and authors for you; get the books however you like, and intake files whatever lands in its category. See [Why Prowlarr search was removed](Wanted-List#why-prowlarr-search-was-removed-170).
+No. It keeps a wanted list (with a release calendar) of books to get however you like, and imports what your download client finishes. Prowlarr search and grabs were removed in 1.7.0. See [The wanted list](Wanted-List).
+
+**Does it work with ebooks?**
+Yes, with a Calibre library run by Calibre-Web Automated: library checks, ebook downloads handed to CWA's ingest folder, and covers from your artwork folders. CWA stays the only program that writes the library. See [Ebooks](Ebooks).
+
+**Can I pick covers from my own folder of artwork?**
+Yes: add the folder as an artwork source on the **Covers & artwork** page, **Scan sources**, then set the matches you like or match images by hand. See [Covers, artwork and overlays](Covers-and-Overlays).
 
 **Something went wrong. Where do I look?**
-The **Log** on the Dashboard (filter it to errors), or `config/logs/shelfkeeper.log`. Most messages are explained in [Troubleshooting](Troubleshooting). If that doesn't help, [open an issue](https://github.com/fa11en82/shelfkeeper/issues) with the log lines (remove any tokens or addresses first).
-
-**Does intake convert mp3 books to m4b?**
-Yes, since 1.9.0: anything that isn't already one `.m4b` becomes one m4b with chapters (the release's own, or Audible's through ABS when the runtime matches). The download itself isn't touched, so it keeps seeding. `intake.convert: false` turns it off. Bulk import has a **Convert to one m4b** box for the same (1.9.1). See [Intake](Intake#one-m4b-with-chapters).
-
-**How do I get downloads into the intake category automatically?**
-Create an `audiobooks` category (and a `seeding` one for after the import) in your download client and have whatever adds the downloads set it. Step by step for every client, and what to do with downloads you already have: [Intake](Intake#setting-up-the-categories-in-your-download-client).
-
-**Does intake rename or change my downloads?**
-No. Intake only reads the download and writes into the library: the new folder is named after the book's title, and the download keeps its name, files and tags, so seeding goes on. With hardlinks the library files are new links to the same data, and shelfkeeper never writes tags into a file that's still linked to a download. With qBittorrent it can move the torrent to another category afterwards (`after_import.category`); tags already on it are kept. See [Intake](Intake).
-
-**I have two copies of the same book. Which one stays?**
-When folder correction finds a book's folder already taken, the second copy waits in `_unorganized`. **Needs review → Compare…** shows both (length, bitrate, codec, files, size) and suggests one; you choose. `--conflicts` and `--resolve-conflict PATH --keep new|old` do the same from the command line. See [Folder correction](Folder-Correction).
-
-**Which notification services does it support, and where do I set them up?**
-Discord, email (SMTP), Gotify, LunaSea, ntfy, Pushbullet, Pushover, Slack, Telegram, any webhook (with your own JSON payload) and Apprise (100+ more). Set them up, test them and pick what each one gets in **Settings → Notifications**; they're saved under `settings.notifications` in config.yml. See [Notifications](Notifications).
-
-**Can I change settings without editing YAML?**
-The general settings (dry run, run times, run on start, timeout) and the notification agents, yes: **Settings** in the web UI. They're written into config.yml without touching the rest of the file. Libraries, intake, authors and collections are edited under **Settings → Config file**.
+The **Log** page (filter it to errors), the **Overview** page (a red function has recent errors), or `config/logs/shelfkeeper.log`. Most messages are explained in [Troubleshooting](Troubleshooting). If that doesn't help, [open an issue](https://github.com/fa11en82/shelfkeeper/issues) with the log lines (remove any tokens or addresses first).

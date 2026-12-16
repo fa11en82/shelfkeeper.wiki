@@ -1,25 +1,25 @@
 # Configuration reference
 
-Everything lives in `config/config.yml`. On first start shelfkeeper writes an example there, with every section explained in comments and `dry_run: true`. Edit it under **Settings → Config file** in the web UI: **Validate** checks it without saving and names the setting that has a problem; **Save** keeps the previous version as `config.yml.bak`. An unknown key is an error, so a typo is caught instead of ignored.
+Everything lives in `config/config.yml`. On first start shelfkeeper writes an example there, with every section explained in comments and `dry_run: true`. Edit it under **Settings → Config file**: **Validate** checks it without saving and names the setting that has a problem; **Save** keeps the previous version as `config.yml.bak`. An unknown key is an error, so a typo is caught instead of ignored.
 
 This page lists every option. The feature pages explain how each one behaves.
 
 ```yaml
 abs:          # how to reach Audiobookshelf
-settings:     # schedule, dry run, notifications: for the whole install
+settings:     # schedule, dry run, notifications, artwork sources: for the whole install
 libraries:    # one block per ABS library, by its exact name
   Audiobooks:
     intake:               # Intake
-    authors:              # Metadata (co-authors)
     metadata:             # Metadata
     folders:              # Folder correction
     files:                # Audio files
     collections:          # Collections
     dynamic_collections:  # Collections
     overlays:             # Covers and overlays
-    missing:              # Missing books
+    missing:              # Suggestions and missing books
     search:               # The wanted list
     watch:                # Watching series and authors
+ebooks:       # Ebooks: a Calibre library run by Calibre-Web Automated (optional)
 ```
 
 ## Environment variables in the config
@@ -38,38 +38,17 @@ libraries:    # one block per ABS library, by its exact name
 | Key | Default | |
 |---|---|---|
 | `schedule` | `["03:00"]` | Daily run times, `HH:MM` in the container's `TZ` |
-| `step_schedules` | `{ metadata: manual, folders: manual }` | Per step: times of its own (`"05:30"` or a list), `manual` (only when you start it) or `run` (in the main run). Metadata and folders are `manual` unless you set them, e.g. `{ folders: run, missing: "05:30" }`. Steps: `metadata folders files collections covers missing search` (intake has `interval_minutes`) |
+| `step_schedules` | none | Steps that run on their own times instead of in the main run, e.g. `{ missing: "05:30", covers: ["01:00", "13:00"] }`. Steps: `metadata folders files collections covers missing search ebooks` (intake has `interval_minutes`); `manual` = on command only |
 | `run_on_start` | `true` | Also run when the container starts |
 | `dry_run` | `true` in the example | Log what would change, change nothing |
 | `delete_removed_collections` | `true` | Delete collections shelfkeeper created that you remove from the config |
 | `delete_below_minimum` | `true` | Delete its collections that drop under `minimum_items` |
-| `asset_directory` | `/config/assets` | Custom covers (see [Covers and overlays](Covers-and-Overlays)) |
+| `asset_directory` | `/config/assets` | Custom covers (see [Covers, artwork and overlays](Covers-and-Overlays)) |
+| `artwork_sources` | none | Folders of cover images to choose from on the Covers & artwork page: `[{ name: NAS posters, path: /artwork }]`, each mounted in the container (see [Covers, artwork and overlays](Covers-and-Overlays#111-artwork-sources-200)) |
 | `request_timeout` | `60` | Seconds to wait for ABS |
-| `notifications` | none | A list of agents: `discord`, `email`, `gotify`, `lunasea`, `ntfy`, `pushbullet`, `pushover`, `slack`, `telegram`, `webhook`, `apprise`. Each takes `enabled`, `name`, `events` and its own settings (see [Notifications](Notifications)); easiest in **Settings → Notifications** |
-| `prowlarr` | | Removed in 1.7.0 (see [Why Prowlarr search was removed](Wanted-List#why-prowlarr-search-was-removed-170)); a config that still has it is refused |
-
-## authors
-
-Rules for books with more than one author. Used by metadata cleanup (the author list in ABS, for the books you point at), folder correction (the author folder), and intake / bulk import (where new books go). Without this section the first-listed author wins. See [Metadata](Metadata), "Co-authors".
-
-| Key | Default | |
-|---|---|---|
-| `drop_roles` | `[]` | Roles to take out of the author list, e.g. `[translator, illustrator, foreword, introduction, afterword, producer, adaptation]`. Matches names like `Ingrid Wolf - translator`; `editor/translator` counts when any part is listed. A book never ends up with no author |
-| `main_author` | `first` | `first`: as listed. `library`: the co-author with a folder of their own in the library leads, then the one with the most books |
-| `never_main` | `[]` | Names that never lead when someone else is listed (adapters and the like) |
-| `primary` | `{}` | `Minor: Main` pairs: when both are listed, `Main` leads |
-| `teams` | `[]` | Lists of names that share one folder when a book's authors are exactly that team |
-| `team_join` | `" & "` | How a team folder's names are joined |
-| `anthology` | none | `{ min_authors: 5, folder: Anthologies }`: books with at least that many authors go in that folder (`true` uses these defaults) |
-| `unclear` | `review` | With `main_author: library`, when no co-author stands out: `review` (wait in the review folder) or `first` |
-| `keep_current` | `true` | A book already in one of its authors' folders (or a folder named for all of them) keeps that author as the lead and stays there. Series/franchise folders aren't author folders. `never_main` and `primary` still win (1.9.2) |
-| `franchises` | `{}` | `Folder: [words]` (1.15.0), e.g. `Star Wars Saga: [Star Wars]`: a franchise's own folder, whoever wrote the book. Books already in it stay put and keep their authors; a new book whose series or title contains one of the words (whole words), or one of whose authors is one, is filed there. Checked before every other author rule |
+| `notifications` | none | A list of targets (see [Notifications](Notifications)) |
 
 ## metadata
-
-| Key | Default | |
-|---|---|---|
-| `scope` | `selected` | `selected`: only the books you point it at (Dashboard **Fix metadata**, `--book PATH`, `books` in `POST /api/run`); those are matched even if nothing is missing. `library`: every book missing a `when_missing` field, on command (Metadata job, `--only metadata`) or in the main run with `settings.step_schedules.metadata: run` |
 
 ### match
 
@@ -79,27 +58,10 @@ Rules for books with more than one author. Used by metadata cleanup (the author 
 | `when_missing` | `[asin]` | Only books missing any of: `asin isbn description narrator author genres series year publisher cover` |
 | `override_details` | `false` | `true` replaces existing fields; `false` only fills blanks |
 | `override_cover` | `false` | Also replace existing covers |
-| `square_covers` | `pad` | A new cover from a match that isn't square: `pad` (whole cover on a blurred square), `crop` (centre square) or `false` |
 | `retry_unmatched_days` | `30` | Try unmatched books again after this long |
 | `rematch` | `false` | Match books again even when they were matched before |
 | `max_per_run` | `100` | |
 | `filter` | none | Only these books (see [Filters](#filters)) |
-
-### enrich
-
-Fills in what Audible doesn't have, after matching and on the same books; only empty fields. See [Metadata](Metadata).
-
-| Key | Default | |
-|---|---|---|
-| `sources` | `[hardcover]` | Tried in order: `hardcover` (needs `hardcover_token`), `openlibrary` (needs `contact_email`; only for books you point at) |
-| `fields` | `[isbn, original_year, series]` | What to fill in |
-| `hardcover_token` | none | Your own Hardcover API token, scope `read:catalog` only |
-| `contact_email` | none | Sent to Open Library in the User-Agent, as its guidelines ask |
-| `original_year` | `tag` | `tag`: add `original_year_tag`; `year`: replace the year when the book is older than the audiobook |
-| `original_year_tag` | `First published {year}` | Must contain `{year}` |
-| `max_per_run` | `100` | |
-| `retry_days` | `30` | With `scope: library`: don't look a book up again for this long |
-| `filter`, `enabled` | | As elsewhere |
 
 ### cleanup
 
@@ -131,11 +93,9 @@ Maps match case-insensitively. All changes go through the ABS API.
 | `template_no_sequence` | `{author}/{series}/{title}` | In a series, no number |
 | `template_no_series` | `{author}/{title}` | Not in a series |
 | `max_moves_per_run` | `50` | |
-| `verify_minutes` | `30` | After moving: wait for ABS's scan to finish, check every moved book, and clear old entries ABS left as missing (1.9.3; replaces `scan_wait_seconds`) |
+| `scan_wait_seconds` | `60` | Wait for ABS's scan after moving |
 | `path_map` | none | `ABS path: container path`, when they differ |
 | `filter` | none | Only these books |
-| `scope` | `selected` | `selected`: only the folders you point it at (Dashboard **Fix folders**, `--folder PATH`, `folders` in `POST /api/run`). `library`: every book, on command (Folders job, `--only folders`) or on a schedule with `settings.step_schedules.folders` |
-| `review_folder` | `_unorganized` | Books that need you (no author, unclear co-author lead, target folder taken) wait here and are listed under **Needs review** |
 
 Templates use the [template variables](#template-variables) plus `{series_sequence_padded}` (`1` becomes `01`).
 
@@ -149,16 +109,14 @@ Templates use the [template variables](#template-variables) plus `{series_sequen
 | `library_path` | the library's first folder | Where books go, inside the container |
 | `interval_minutes` | `10` | How often to check between runs |
 | `settle_minutes` | `5` | Files must be unchanged this long |
-| `mode` | `hardlink` | `hardlink` (keeps seeding, no extra space; copies across file systems or separate mounts), `copy` or `move`. Default was `copy` before 1.8.0 |
-| `convert` | on | One `.m4b` with chapters from anything that isn't one already: `false` to turn off, or `chapters` (`files` / `audible`), `regions` (default `[us, ca, uk, au]`), `tolerance_seconds` (30), `bitrate` (`128k`), `timeout_minutes` (240). See [Intake](Intake#one-m4b-with-chapters) |
-| `after_import` | none | `category` (qBittorrent, Transmission labels...: move the download there once the book is in the library), `tags`, `tracker_tags: { tracker.domain: TAG }`. Tags already on the download are kept; shelfkeeper only adds |
+| `mode` | `hardlink` | `hardlink` (copies across file systems), `copy` or `move` |
+| `after_import` | none | `category`, `tags`, `tracker_tags: { tracker.domain: TAG }` |
 | `unknown_author_folder` | `_unorganized` | Where books with no author found go |
 | `multi_author` | `auto` | `auto` (the library's habit), `combined` (`A, B`) or `first` |
 | `initials` | `auto` | `auto`, `compact` (`J.R.R.`), `spaced` (`J. R. R.`) or `keep` |
 | `nest_series` | `true` | Use an existing `<Author>/<Series>` folder |
-| `folder_name` | `title` | Name of the new book folder: `title` (Audible's title, else the album tag, else the cleaned download name) or `download` (the download's own name). The download itself is never renamed (1.9.6) |
 | `audible_region` | `us` | `us uk ca au de fr it es jp in`, or `null` to turn Audible off |
-| `mam` | | Removed in 1.6.0 (MyAnonamouse's rule 1.7 doesn't allow tools written with AI help); a config that still has it is refused |
+| `convert` | none | Turn downloads that aren't one m4b into one m4b with chapters, e.g. `{ chapters: files }` (see [Intake](Intake)) |
 | `replace` | `: → ꞉`, `? * < > \| → _`, `" → '`, `\ / → -` | Characters not allowed in folder names |
 | `max_per_run` | `20` | |
 | `discord_webhook` | none | Older way to get import messages; use `settings.notifications` |
@@ -177,7 +135,6 @@ Templates use the [template variables](#template-variables) plus `{series_sequen
 | `embed_metadata.backup` | `true` | ABS keeps the originals in its cache |
 | `embed_metadata.chapters` | `false` | Also write ABS's chapters into the files |
 | `embed_metadata.embed_existing` | `false` | Also do every book on the first run |
-| `embed_metadata.skip_hardlinked` | `true` | Skip books whose files are still hardlinked to a download (ABS writes tags into the file itself, which would change the seeding download); they're embedded once the download is gone |
 | `embed_metadata.max_per_run` | `50` | |
 
 Both take `filter` and `enabled`, and `merge_m4b: true` / `embed_metadata: true` use the defaults.
@@ -198,13 +155,11 @@ Both take `filter` and `enabled`, and `merge_m4b: true` / `embed_metadata: true`
 
 ## search
 
-The search step keeps the wanted list up to date; it doesn't search indexers or download anything (see [The wanted list](Wanted-List)).
-
 | Key | Default | |
 |---|---|---|
 | `want_missing` | `false` | Every missing book goes on the wanted list |
 
-The Prowlarr settings `prefer_formats`, `prefer_protocol`, `min_seeders`, `reject_words`, `min_size_mb`, `auto_grab`, `min_score`, `max_searches_per_run`, `max_grabs_per_run` and `grab_timeout_days` were removed in 1.7.0; a config that still has them is refused with a message explaining why.
+Nothing is searched for or downloaded: Prowlarr search and grabs were removed in 1.7.0, and their old settings are reported as errors so you can delete them.
 
 ## watch
 
@@ -256,6 +211,27 @@ overlays:
     background: "#000000B3"             # #RRGGBBAA
     # padding, margin, radius, banner: true (full width), image_width (fraction), font: /config/fonts/x.ttf
 ```
+
+## ebooks
+
+A top-level section, beside `libraries:` (see [Ebooks](Ebooks)).
+
+| Key | Default | |
+|---|---|---|
+| `library` | | The Calibre library folder (with `metadata.db`), mounted read-only |
+| `ingest_folder` | | CWA's ingest folder (needed for `intake`) |
+| `cwa_url` | none | CWA's address: book links on the Ebooks page, and ebook covers |
+| `cwa_username`, `cwa_password` | none | A CWA user with Edit permission, to change ebook covers from the Covers & artwork page |
+| `cwa_verify_ssl` | `true` | `false` only for a self-signed certificate |
+| `checks` | `true` | The library checks; or `{ ignore_folders: [...] }` |
+| `intake.client` | | As for audiobook intake |
+| `intake.category` | `ebooks` | The download client's category for ebooks |
+| `intake.path_map` | none | `client's path: container path` |
+| `intake.mode` | `hardlink` | `hardlink` (copies across file systems) or `copy` |
+| `intake.formats` | `[epub, kepub, azw3, mobi, azw, pdf, fb2, cbz, cbr, docx, rtf, txt]` | Taken in this order of preference, one file per book |
+| `intake.add_formats` | `true` | A book you have gets a format it lacks |
+| `intake.settle_minutes`, `interval_minutes`, `max_per_run` | `5`, `10`, `20` | |
+| `intake.after_import` | none | `category`, `tags`, `tracker_tags` |
 
 ## Filters
 

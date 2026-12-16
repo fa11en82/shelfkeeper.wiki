@@ -12,10 +12,10 @@ Published for **amd64** and **arm64** (so it also runs on a Raspberry Pi 4/5 or 
 | Tag | Follows |
 |---|---|
 | `latest` | The newest release |
-| `1.5` | The newest `1.5.x` (fixes only) |
-| `1.5.0` | Exactly that release |
+| `1.3` | The newest `1.3.x` (fixes only) |
+| `1.3.0` | Exactly that release |
 
-Pin `major.minor` (for example `fa11en82/shelfkeeper:1.5`) if you want fixes but no new features without choosing to. Update with `docker compose pull && docker compose up -d`; your `config/` folder is kept. Releases are listed on the [repository's tags](https://github.com/fa11en82/shelfkeeper/tags); what changed in each is in the [CHANGELOG](https://github.com/fa11en82/shelfkeeper/blob/main/CHANGELOG.md).
+Pin `major.minor` (for example `fa11en82/shelfkeeper:1.3`) if you want fixes but no new features without choosing to. Update with `docker compose pull && docker compose up -d`; your `config/` folder is kept. Releases are listed on the [repository's tags](https://github.com/fa11en82/shelfkeeper/tags).
 
 ## docker-compose.yml explained
 
@@ -36,6 +36,9 @@ services:
     volumes:
       - ./config:/config                  # config, state, logs, covers
       # - /srv/audiobooks:/audiobooks     # the library: SAME container path as in ABS (folder correction, intake, bulk import)
+      # - /srv/books:/ebooks:ro          # optional: the Calibre library CWA runs (Ebooks), read-only
+      # - /srv/cwa-ingest:/cwa-ingest     # optional: CWA's ingest folder (ebook downloads)
+      # - /mnt/nas/artwork:/artwork:ro    # optional: an artwork source (Covers & artwork page)
       # - /srv/downloads:/downloads       # downloads (intake)
       # - /srv/old-books:/import          # a folder to bulk import from
     restart: unless-stopped
@@ -55,7 +58,7 @@ services:
 | `WEBUI_PORT` | `8585` | The port inside the container |
 | `TZ` | `UTC` | Time zone for schedules and log times |
 | `SHELFKEEPER_CONFIG` | `/config/config.yml` | Another config path |
-| anything else | | Available to the config as `${NAME}`, e.g. `CLIENT_API_KEY`, `HARDCOVER_TOKEN`, `DISCORD_WEBHOOK` |
+| anything else | | Available to the config as `${NAME}`, e.g. `CLIENT_API_KEY`, `MAM_ID`, `DISCORD_WEBHOOK`, `PROWLARR_API_KEY` |
 
 Put secrets in a `.env` file next to `docker-compose.yml` (`NAME=value`, one per line) and pass them as `NAME=${NAME}`. Keep `.env` private.
 

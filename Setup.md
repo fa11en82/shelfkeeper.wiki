@@ -86,7 +86,7 @@ You need Docker with the Compose plugin (`docker compose version` prints a versi
 `library 'X' not found`, the name doesn't match ABS exactly. Other messages: [troubleshooting](Troubleshooting).
 
 Change the config and run again until the log shows what you want. Details per feature:
-[metadata](Metadata), [collections](Collections), [covers and overlays](Covers-and-Overlays).
+[metadata](Metadata), [collections](Collections), [covers, artwork and overlays](Covers-and-Overlays).
 
 ## 4. Give shelfkeeper the library folder
 
