@@ -44,7 +44,7 @@ ebooks:       # Ebooks: a Calibre library run by Calibre-Web Automated (optional
 | `delete_removed_collections` | `true` | Delete collections shelfkeeper created that you remove from the config |
 | `delete_below_minimum` | `true` | Delete its collections that drop under `minimum_items` |
 | `asset_directory` | `/config/assets` | Custom covers (see [Covers, artwork and overlays](Covers-and-Overlays)) |
-| `artwork_sources` | none | Folders of cover images to choose from on the Covers & artwork page: `[{ name: NAS posters, path: /artwork }]`, each mounted in the container (see [Covers, artwork and overlays](Covers-and-Overlays#111-artwork-sources-200)) |
+| `artwork_sources` | none | Folders of cover images to choose from on the Covers & artwork page: `[{ name: NAS posters, path: /artwork }]`, each mounted in the container (see [Covers, artwork and overlays](Covers-and-Overlays#111-artwork-sources-1230)) |
 | `request_timeout` | `60` | Seconds to wait for ABS |
 | `notifications` | none | A list of targets (see [Notifications](Notifications)) |
 

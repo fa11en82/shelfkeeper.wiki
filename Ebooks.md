@@ -66,4 +66,4 @@ Notes:
 - CWA decides the final title, author and format (its own conversion and metadata settings, and its Hardcover lookups). What shelfkeeper read is only used to spot books you already have.
 - The ingest folder must be the one CWA watches. Hardlinking needs it in the same mount as the downloads (see above); otherwise each book is copied.
 - shelfkeeper never searches for or downloads books, never logs in to a store and never removes DRM.
-- Ebook covers can be chosen from your artwork folders on the Covers & artwork page ([Artwork sources (2.0.0)](Covers-and-Overlays#artwork-sources-200)); they are changed through CWA.
+- Ebook covers can be chosen from your artwork folders on the Covers & artwork page ([Artwork sources (1.23.0)](Covers-and-Overlays#artwork-sources-1230)); they are changed through CWA.

@@ -2,14 +2,14 @@
 
 # Covers, artwork and overlays
 
-**Custom covers**: put images in `config/assets/<Library name>/` (or `config/assets/`), named by ASIN, ISBN, ABS item id, `Author - Title` or `Title`. Overlays are drawn on custom covers too. The covers step applies them on its own. To choose covers yourself from a folder of artwork, for audiobooks and ebooks, use the artwork sources on the **Covers & artwork** page ([Artwork sources (2.0.0)](Covers-and-Overlays#artwork-sources-200)).
+**Custom covers**: put images in `config/assets/<Library name>/` (or `config/assets/`), named by ASIN, ISBN, ABS item id, `Author - Title` or `Title`. Overlays are drawn on custom covers too. The covers step applies them on its own. To choose covers yourself from a folder of artwork, for audiobooks and ebooks, use the artwork sources on the **Covers & artwork** page ([Artwork sources (1.23.0)](Covers-and-Overlays#artwork-sources-1230)).
 
 **Overlays**: text badges (series number, NEW, runtime, ABRIDGED) or your own PNGs, placed on the cover. Each is drawn on the saved original, so they never stack.
 - If a book stops matching every overlay, its original cover is restored.
 - If you change a cover in ABS yourself, your new cover becomes the original.
 - Originals are kept in `config/state/originals/`.
 
-## Artwork sources (2.0.0)
+## Artwork sources (1.23.0)
 
 The **Covers & artwork** page lets you pick covers from folders of images, for the books in your Audiobookshelf libraries and in your ebook library ([Ebooks (Calibre-Web Automated)](Ebooks)). Nothing is applied on its own: you choose each cover, or a selection.
 
