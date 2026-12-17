@@ -243,8 +243,21 @@ All keys in one filter must match. Use `any`, `all` and `not` for logic.
 | Text, part | `<field>_contains` | `series_contains: Stormlight` |
 | Text, regular expression | `<field>_regex` | `title_regex: '^The '` |
 | Numbers | `year_min year_max duration_min duration_max` (hours) `added_within_days added_before_days published_within_years` | `duration_max: 5` |
-| True/false | `explicit abridged has_series has_cover` | `has_series: false` |
+| Number in series (1.26.0) | `series_number series_number_min series_number_max`: the book's number in any of its series; a book without one never matches | `series_number: 1` |
+| Date (1.26.0) | `added_after`: added to the library on or after that day | `added_after: 2026-12-17` |
+| True/false | `explicit abridged has_series has_cover`, `finished` (1.26.0: listened to the end by the Audiobookshelf user of shelfkeeper's API token) | `has_series: false` |
 | Logic | `any: [filters]`, `all: [filters]`, `not: {filter}` | `not: { author: Stephen King }` |
+
+First books of series plus books outside any series, added from a date on (the web UI's rule groups write the same thing):
+
+```yaml
+filter:
+  all:
+    - { added_after: 2026-12-17 }
+    - any: [ { has_series: false }, { series_number: 1 } ]
+```
+
+`sync_mode: append` (1.26.0) keeps books that stop matching, and a book the rule added that you remove in Audiobookshelf stays out.
 
 ```yaml
 filter:
