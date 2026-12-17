@@ -157,7 +157,7 @@ The **History** tab shows what each source said for every download.
 | `copy` | Copies the files. Seeding and syncing are not affected, but the book takes its space twice. |
 | `move` | Moves the files. A torrent client can no longer seed them. With a watch folder, this empties it. |
 
-Files are placed under a temporary `*.shelfkeeper-partial` name and the size is checked before the folder gets its real name, so ABS never sees half a book.
+Files are placed under a hidden temporary `.<name>.shelfkeeper-partial` name (ABS ignores hidden folders, 1.24.1); each file's size is checked before the folder gets its real name, so ABS never sees half a book.
 
 **Why hardlink is the default (1.8.0).** A hardlink is a second name for the same file on disk. The library gets the book at once, the torrent keeps seeding from the original name, and nothing is stored twice; when the client later deletes the download, the library copy stays. Moving or renaming the library folder (folder correction) doesn't affect the download either.
 
