@@ -17,6 +17,7 @@ Turns a book made of many audio files (MP3 parts, CD rips) into a single `.m4b` 
         channels: 2
         max_per_run: 1        # each merge re-encodes the whole book and can take a long time
         timeout_minutes: 180
+        rescan_wait_minutes: 10   # how long to wait for ABS's rescan of the merged book before checking it
         retry_failed_days: 7
         # filter: { genre: Fantasy }
 ```
