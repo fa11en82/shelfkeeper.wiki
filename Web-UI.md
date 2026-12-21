@@ -32,6 +32,15 @@ Below it: **Waiting for review**, the downloads intake left for you (see [After 
 
 **Wanted**: **Find a book** (search Audible by title, author or series and choose what to add, or **Want series** on a book to add its whole series; **Library** picks which of your libraries the book is for) and the books you want, from that search, missing books, watched series and authors, or added by hand, with **Skip** and **Remove** (see [The wanted list and watching series and authors](Wanted-List)). **Bulk import**: import from a folder (see [Bulk import](Bulk-Import)). Notifications are under **Settings** (1.14.2); the dot next to **Settings** in the menu shows their status.
 
+**Statistics** (1.29.0, under System): what's in your libraries and how they're used, read from Audiobookshelf and Calibre's database (nothing is changed).
+- **Each audiobook library**: books, authors, narrators, series, genres, total listening length, size on disk, average book length and audio files; how many books are one audio file (the rest can be merged, see [Merge into one m4b](Audio-Files#merge-into-one-m4b)), matched to Audible (ASIN) and have a cover; books added per month (two years); top authors, narrators, series and genres; publication decades, languages, and the longest and largest books.
+- **Listening** (needs an admin API key): hours listened in total and in the last 30 days, listening per day, the most listened books, and a row per user (all time, last 30 days, books finished, last seen).
+- **Podcast libraries**: shows, episodes, length and size.
+- **Ebooks** (with `ebooks:` set up): books, authors, series, publishers, files and size; formats and the space each takes; covers, ISBNs and ratings; books added per month; top authors, series and tags; publication decades and languages.
+- **Disk space** of the disks the libraries are on (two folders on one disk show as one row), and what shelfkeeper has done: books merged, imports, the wanted list, followed series and managed collections.
+
+The numbers are read in the background (a big library takes a few seconds) and kept for 30 minutes; **Refresh** reads them again. Each bar shows its value when you point at it, and each chart over time has a **Table** under it.
+
 **Runs & jobs**
 - **Now**: what's running, the last run and its result, the next scheduled run, the mode, Audiobookshelf and the config.
 - **Run now**: choose steps and a library, then **Run**. Steps that run on command only (**metadata** and **folders**, unless you changed them) start unticked; those only touch the books and folders you point them at (the Metadata and Folders pages). Only one run happens at a time.
