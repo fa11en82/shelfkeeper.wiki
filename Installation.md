@@ -23,8 +23,8 @@
    docker compose up -d
    ```
    To update later: `docker compose pull && docker compose up -d`. Your `config/` folder is kept.
-5. Open `http://<docker-host>:8585`. The first time, it asks you to create the login account (username and password); after that it shows the login page. How the login works: [Security and remote access](Security).
+5. Open `http://<docker-host>:8585`. The first time, it asks you to create the login account (username and password); after that it shows the login page ([Login and remote access](Security)).
 
-> **shelfkeeper is best run locally**, on your home network. If you give it web access, it is strongly recommended that you make sure it's protected: see [Security and remote access](Security).
+> **shelfkeeper is best run locally**, on your home network. If you give it web access, it is strongly recommended that you make sure it's protected: see [4.1 Login and remote access](Security).
 
 On first start, shelfkeeper writes an example `config/config.yml` with `dry_run: true`.

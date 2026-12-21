@@ -13,7 +13,7 @@ shelfkeeper can tell you when something happens. The easiest way to set it up is
 | `error` | A run, or the intake check, logged an error. The message holds the first 10 error lines. A config that stops loading is reported too, to the agents of the last config that worked. |
 | `run` | A run finished, with how long it took and its result. Not sent for the 10-minute intake check. |
 | `missing` | A book you don't have appeared in one of your series (see [Suggestions and missing books in your series](Missing-Books)). Not sent for what the first check finds. |
-| `unreadable` | Audiobookshelf couldn't read a file (1.27.0), and later once it can: see below. |
+| `unreadable` | Audiobookshelf couldn't read a file (1.27.0): see *Files ABS can't read* below. A second message follows once it can. |
 
 Without `events:`, an agent gets `import`, `review`, `error`, `missing` and `unreadable`. An agent with its own `events:` list gets `unreadable` only once it's added there (tick it in Settings → Notifications). (`grab` was for Prowlarr grabs, removed in 1.7.0; it's accepted and ignored.) Dry runs send nothing.
 

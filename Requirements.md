@@ -29,7 +29,7 @@ None of these are needed for shelfkeeper to run. Each adds a feature; leave it o
 | **Hardcover** | Fills in what Audible doesn't have: descriptions, genres, series ([Filling in what Audible doesn't have](Metadata#filling-in-what-audible-doesnt-have)) | A free API token (`HARDCOVER_TOKEN`, scope read:catalog) |
 | **Open Library** | The same, as a second source | Internet access; no account |
 | **Notifications**: Discord, email (SMTP), Gotify, LunaSea, ntfy, Pushbullet, Pushover, Slack, Telegram, any webhook, or Apprise | Messages about imports, reviews, errors, runs and new books in your series ([Notifications](Notifications)) | The agent's webhook, token or SMTP server; set up in **Settings → Notifications** |
-| **A reverse proxy** (SWAG, Traefik, Caddy, nginx…) | HTTPS and a name for the web UI | Point it at port 8585 and keep shelfkeeper's login on; best with a login of its own in front ([Security](Security)) |
+| **A reverse proxy** (SWAG, Traefik, Caddy, nginx…) | HTTPS and a name for the web UI | Point it at port 8585 and keep shelfkeeper's login on; best with a login of its own in front ([Login and remote access](Security)) |
 
 Not used and not needed: Prowlarr and indexers (removed in 1.7.0, see [Why Prowlarr search was removed (1.7.0)](Wanted-List#why-prowlarr-search-was-removed-170)), and MyAnonamouse (removed in 1.6.0).
 

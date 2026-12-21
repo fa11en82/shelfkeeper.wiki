@@ -15,7 +15,7 @@ Everything the web UI does goes through a small JSON API under `/api/`, so scrip
         -d '{"only": ["missing"], "dry_run": false}' http://shelfkeeper:8585/api/run
    ```
 
-A key works only on `/api/` and can't add or remove connections. A **Calendar app** key is always read-only and works only for the release calendar (`/api/wanted/calendar.ics`), the one address where a key may also go in the address as `?key=`, because calendar apps can't send headers. A read-only key can only `GET`. Runs started with a key show up as `api (<name>): ...`. **Remove** a connection under Settings → Connections and its key stops working at once. Without `WEBUI_PASSWORD` the API is open to anyone who can reach port 8585, token or not.
+A key works only on `/api/` and can't add or remove connections. A **Calendar app** key is always read-only and works only for the release calendar (`/api/wanted/calendar.ics`), the one address where a key may also go in the address as `?key=`, because calendar apps can't send headers. A read-only key can only `GET`. Runs started with a key show up as `api (<name>): ...`. **Remove** a connection under Settings → Connections and its key stops working at once. With the login off (Authentication: None) the API is open to anyone who can reach port 8585, token or not.
 
 | Endpoint | What it does |
 |---|---|
@@ -40,7 +40,7 @@ A key works only on `/api/` and can't add or remove connections. A **Calendar ap
 | `GET /api/import`, `POST /api/import/scan`, `POST /api/import/run` | Bulk import: the last scan, scan `{"library", "path"}`, import `{"ids", "mode", "dry_run", "convert"}` (`convert`: true = one m4b, as the **Convert to one m4b** box). |
 | `POST /api/notify/test` | Send a test message to every enabled agent; with `{"target": {...}}`, to that one agent only (unsaved, as the Settings page's **Test**). |
 | `GET /api/settings` | The Settings page's data: general settings and notification agents as written in config.yml (`${VAR}` shown as written), the agents' fields, the notification types. |
-| `PUT /api/settings/general` | Save `dry_run`, `schedule` (list or comma-separated), `run_on_start`, `request_timeout` into config.yml. |
+| `PUT /api/settings/general` | Save `dry_run`, `schedule` (list or comma-separated), `run_on_start`, `request_timeout`, `scan_watch` into config.yml. |
 | `PUT /api/settings/notifications` | Save one agent: `{"type": "telegram", "target": {...}}` replaces the first agent of that type (or adds it); `{"type": ..., "remove": true}` removes it. |
 | `GET /api/folders/conflicts/compare?id=` | Compare the two copies of a book whose folder was taken (length, bitrate, codec, files, size) with a suggestion. |
 | `POST /api/folders/conflicts/resolve` | `{"id": ..., "keep": "new" / "old"}`: keep the review copy (replacing the library copy) or the library copy. |

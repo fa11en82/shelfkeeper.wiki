@@ -236,7 +236,7 @@ would go:
 - **Back up** the `shelfkeeper` folder: `config/config.yml`, `config/state/` (what it manages, folder-move history,
   original covers) and `.env`. Keep `.env` private: it holds your API keys.
 - **Logs:** the **Log** panel, `config/logs/shelfkeeper.log`, or `docker compose logs -f shelfkeeper`.
-- **Remote access:** shelfkeeper is best run locally. If you give it web access, it is strongly recommended that you make sure it's protected: a VPN, or a reverse proxy with HTTPS and its own login in front, and shelfkeeper's login kept on. Never open port 8585 to the internet. See [Security and remote access](Security).
+- **Remote access:** shelfkeeper is best run locally. If you give it web access, it is strongly recommended that you make sure it's protected: a VPN, or a reverse proxy with HTTPS and its own login in front, and shelfkeeper's login kept on. Never open port 8585 to the internet. See [Login and remote access](Security).
 - **Waiting for review** on the Downloads (intake) page is where intake waits for you. With
   [notifications](Notifications) set, you get a message when something lands there, and when a run
   logs an error.

@@ -2,6 +2,8 @@
 
 # The web UI
 
+**Login** (1.28.0): a login page (or the browser's pop-up) set up in **Settings → General → Security**, with *Remember me* and a log-out button in the top bar ([Login and remote access](Security)).
+
 A menu on the left opens a page per function (1.13.0). Each page has its own address (`/#metadata`), so it can be bookmarked. The **Dry run** switch in the top bar is `settings.dry_run` itself (1.24.1): it applies to everything, the scheduled runs, the download check and every action you start in the web UI (Run, Update, Move, Apply, Undo…). Switching it saves the setting in config.yml straight away (turning it off asks first); **Settings → General** shows the same switch. Bulk import has its own **Dry run** tick that starts as the setting says, to preview or import one batch either way.
 
 **Overview**: the status of everything at a glance.
@@ -50,7 +52,3 @@ Below it: **Waiting for review**, the downloads intake left for you (see [After 
 **What's new** (1.21.0): the first time you open the web UI after an update, a window shows what changed since the version that browser last saw (each browser keeps its own; a new browser starts at the current version).
 
 Libraries, intake, authors and the other per-library settings stay in **Settings → Config file**.
-
-**Login** (1.28.0): like Sonarr, a login page (or the browser's pop-up) set up in **Settings → General → Security**, with *Remember me*, a log-out button in the top bar, and the option to let devices on your own network in without logging in. The first start asks you to create the account. See [Security and remote access](Security).
-
-> **shelfkeeper is best run locally**, on your home network. If you give it web access, it is strongly recommended that you make sure it's protected: see [Security and remote access](Security).

@@ -1,4 +1,8 @@
+<!-- GENERATED from docs/ by build_wiki.py: edit docs/GUIDE.md or docs/SETUP.md in the repo, not this page -->
+
 # Security and remote access
+
+<p align="center"><img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/login.png" alt="The login page" width="48%"> <img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/security.png" alt="Settings, General, Security" width="48%"></p>
 
 > **shelfkeeper is best run locally**, on your home network, where only your own devices can reach it. It can
 > rename and move your library's folders, change metadata, delete collections and read your download client and
@@ -8,9 +12,7 @@
 
 ## The login (1.28.0)
 
-<p align="center"><img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/login.png" alt="The login page" width="48%"> <img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/security.png" alt="Settings, General, Security: authentication method, when it's required, username and password" width="48%"></p>
-
-The web UI logs in the way Sonarr and Radarr do. Set it up in **Settings → General → Security**:
+The web UI asks for a username and password. Set it up in **Settings → General → Security**:
 
 | Setting | Choices |
 |---|---|
@@ -18,7 +20,7 @@ The web UI logs in the way Sonarr and Radarr do. Set it up in **Settings → Gen
 | **Authentication required** | **Enabled**: every request needs the login. **Disabled for local addresses**: devices on your own network (private, loopback and link-local addresses) get in without logging in. |
 | **Username / password** | One account. Saving any change here needs your current password. Changing the password logs out every other browser. |
 
-**The first start** asks you to create the account before anything else, like Sonarr does. Older setups with
+**The first start** asks you to create the account before anything else. Older setups with
 `WEBUI_USER` and `WEBUI_PASSWORD` in the environment keep working: that's the account until you save the Security
 settings once, which moves it into shelfkeeper. After that the environment variables are no longer used.
 
