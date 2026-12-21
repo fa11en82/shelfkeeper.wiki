@@ -31,8 +31,6 @@ services:
       - TZ=Etc/UTC                        # your time zone: scheduled runs use it
       - ABS_URL=http://audiobookshelf:80  # how shelfkeeper reaches ABS
       - ABS_TOKEN=${ABS_TOKEN}            # from .env
-      - WEBUI_USER=admin
-      - WEBUI_PASSWORD=${WEBUI_PASSWORD}  # from .env
     volumes:
       - ./config:/config                  # config, state, logs, covers
       # - /srv/audiobooks:/audiobooks     # the library: SAME container path as in ABS (folder correction, intake, bulk import)
@@ -53,8 +51,7 @@ services:
 | Variable | Default | |
 |---|---|---|
 | `ABS_URL`, `ABS_TOKEN` | none | Used by the example config's `abs:` section |
-| `WEBUI_USER` | `admin` | Web UI login |
-| `WEBUI_PASSWORD` | none | Web UI password. Without it the UI and API are open to anyone who can reach the port |
+| `WEBUI_USER`, `WEBUI_PASSWORD` | none | Optional, from before 1.28.0: the login account until you save **Settings → General → Security** once. New setups create the account in the web UI instead ([Security](Security)) |
 | `WEBUI_PORT` | `8585` | The port inside the container |
 | `TZ` | `UTC` | Time zone for schedules and log times |
 | `SHELFKEEPER_CONFIG` | `/config/config.yml` | Another config path |
@@ -74,4 +71,4 @@ The image is `python:3.12-slim` with shelfkeeper and its few Python dependencies
 
 ## Remote access
 
-Don't publish port 8585 to the internet. Use a VPN, or a reverse proxy with its own login in front of it. Behind a proxy, keep `WEBUI_PASSWORD` set as well.
+shelfkeeper is best run locally. If you give it web access, it is strongly recommended that you make sure it's protected. Don't publish port 8585 to the internet: use a VPN, or a reverse proxy with HTTPS and its own login in front of it, and keep shelfkeeper's own login on. Details: [Security and remote access](Security).

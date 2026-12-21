@@ -51,4 +51,6 @@ Below it: **Waiting for review**, the downloads intake left for you (see [After 
 
 Libraries, intake, authors and the other per-library settings stay in **Settings → Config file**.
 
-The UI asks for the password whenever `WEBUI_PASSWORD` is set. Don't expose port 8585 to the internet. Put it behind your reverse proxy with authentication if you need remote access.
+**Login** (1.28.0): like Sonarr, a login page (or the browser's pop-up) set up in **Settings → General → Security**, with *Remember me*, a log-out button in the top bar, and the option to let devices on your own network in without logging in. The first start asks you to create the account. See [Security and remote access](Security).
+
+> **shelfkeeper is best run locally**, on your home network. If you give it web access, it is strongly recommended that you make sure it's protected: see [Security and remote access](Security).

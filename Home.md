@@ -8,6 +8,23 @@ Audiobookshelf is great at playing audiobooks, but the housekeeping is left to y
 
 shelfkeeper does that work for you. You describe how the library should look in one config file, the way [Kometa](https://kometa.wiki) does for Plex, and it runs on a schedule as a small Docker container, making the library match and keeping it that way as books come and go.
 
+## Screenshots
+
+<p align="center"><img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/overview.png" alt="The Overview page: Audiobookshelf, config and schedule status, one card per function with its state, and counts of collections managed and covers changed" width="100%"></p>
+
+| | |
+|---|---|
+| <img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/collections.png" alt="Collections page: your hand-picked and rule collections, with their kind, book count and sync state" width="100%"> | <img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/covers.png" alt="Covers and artwork page: each book's current cover beside the matched image from an artwork folder, with Set cover and Dismiss" width="100%"> |
+| **Collections**: hand-picked and rule collections, kept in sync with Audiobookshelf | **Covers & artwork**: covers matched from your own artwork folders |
+| <img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/import.png" alt="Bulk import page: books found in a folder, the author folder each goes to and why, ready to import" width="100%"> | <img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/runs.png" alt="Runs and jobs page: current state, run now with chosen steps, and the scheduled jobs" width="100%"> |
+| **Bulk import**: where each book would go, and why, before anything moves | **Runs & jobs**: run all or chosen steps now, see and pause the schedule |
+| <img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/overview-dark.png" alt="The Overview page in the dark theme" width="100%"> | <img src="https://raw.githubusercontent.com/fa11en82/shelfkeeper/main/docs/screenshots/login.png" alt="The login page" width="100%"> |
+| **Dark theme**, or match your system | **Login page**, set up in Settings › General › Security |
+
+<sub>Screenshots from a demo library of public-domain classics.</sub>
+
+> **shelfkeeper is best run locally**, on your home network. If you give it web access, it is strongly recommended that you make sure it's protected: see [Security and remote access](Security).
+
 ## Where to start
 
 | You want to... | Go to |
@@ -17,6 +34,7 @@ shelfkeeper does that work for you. You describe how the library should look in 
 | Know what each part of the web UI does | [The web UI](Web-UI) |
 | Look up an option | [Configuration reference](Configuration-Reference) |
 | Fix something | [Troubleshooting](Troubleshooting) and [Undo and recovery](Undo-and-Recovery) |
+| Reach it from outside your home safely | [Security and remote access](Security) |
 
 ## What it does
 

@@ -16,7 +16,10 @@
 | `waiting for '...': still syncing (...)` | Normal: it's imported once the sync is complete. |
 | `intake.mam: MyAnonamouse support was removed` | Delete `mam:` under `intake:` (and `MAM_ID` from `.env`); see [Finding the author](Intake#finding-the-author). |
 | `can't hardlink into ..., copying instead` | The download and library are on different file systems; `mode: hardlink` copies there. |
-| `WEBUI_PASSWORD is not set` | Anyone on your network can use the web UI. Set it in `.env`. |
+| `web UI login is off` | Settings → General → Security has Authentication: None, so anyone who can reach the web UI can use it. Choose Forms unless a proxy in front asks for a login ([Security](Security)). |
+| `web UI: no login account yet` | Open the web UI and create the account. |
+| `Too many failed logins` | 5 wrong passwords in a row from that address: wait the time shown. Forgot the password? Stop the container, delete `config/state/auth.json`, start it and create the account again. |
+| `failed web UI login from <address>` | A wrong username or password. Many of them from an address you don't know: someone is trying to get in ([Security](Security)). |
 | A web UI action says `a run is in progress` | Wait for the run to finish and try again. |
 | `embed metadata into '...' failed: ... HTTP 403` | `ABS_TOKEN` isn't an admin's API key. ABS only lets admins use its file tools. |
 | `merge m4b: '...': the merged file is ... min long` | The merge lost audio. Play the book, and if it's wrong, put the originals back from ABS's `metadata/cache/items/<id>` folder. |

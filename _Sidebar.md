@@ -6,6 +6,7 @@
 - [Installation](Installation)
 - [First run and going live](First-Run-and-Going-Live)
 - [The web UI](Web-UI)
+- [Security and remote access](Security)
 
 **Features**
 - [Metadata](Metadata)
