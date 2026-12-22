@@ -34,7 +34,7 @@ settings:
 1. An ASIN (`B0…`) or ISBN in the file or folder name: that book, in every library that has it. One image can match the audiobook and the ebook of the same book.
 2. Otherwise the title and author: `Author - Title.jpg`, `Title - Author.jpg`, `Author - Series 02 - Title.jpg`, or `Title.jpg` (only when one book has that title). A generic file name (`cover.jpg`, `poster.png`, `folder.jpg`) is named by its folders: `Author/Title/cover.jpg`. Years and tags in brackets (`(2019)`, `[HQ]`) are ignored.
 
-**Matched artwork** shows each match with the cover now and the proposed image (click it for full size), how it matched, and **Set cover** or **Dismiss**. Under each image are its pixel size and file size (`1500×1500 · 687 KB`), with the larger pixel size in green, so you can see whether the proposed image is a better copy. Filter by audiobooks or ebooks, by title, and by state (to review, in use, set, dismissed); **Select all shown** and **Set selected covers** do many at once.
+**Matched artwork** shows each match with the cover now and the proposed image (click it for full size), how it matched, and **Set cover** or **Dismiss**. The two images sit side by side, each with its pixel size and file size underneath (`1500×1500 · 687 KB`) and the larger pixel size in green, so you can see whether the proposed image is a better copy. The proposed image's file name is under the book's title and author. Filter by audiobooks or ebooks, by title, and by state (to review, in use, set, dismissed); **Select all shown** and **Set selected covers** do many at once.
 
 The scan also compares each matched image with the book's current cover:
 - **In use**: the image already is the cover: the same file, or the same picture saved again at the same size (for example a cover you uploaded in Audiobookshelf or CWA yourself). It isn't offered for review.
@@ -68,6 +68,19 @@ Turn it on with the **Rename on apply** box when adding a source or in the sourc
 settings:
   artwork_sources:
     - { name: NAS posters, path: /artwork, rename: true }
+```
+
+**Pending folder** (1.33.0, per source, with Rename on apply): a subfolder of the source for images that don't have a book yet. Drop new artwork there; it's scanned and matched like the rest. Once an image is assigned, it's renamed to its book and moves up into the source folder itself, so the pending folder only holds what's still waiting:
+- **Set cover** on the Covers page assigns it.
+- So does setting it as the cover yourself, in Audiobookshelf or CWA: the next scan sees that the image already is the book's cover (see *In use* above) and moves it.
+- The folder is made at the next scan if it doesn't exist. Dry run only logs what would move.
+
+Set it in the **Pending folder** box when adding a source or in the sources table, or with `pending:` in the config (one subfolder name):
+
+```yaml
+settings:
+  artwork_sources:
+    - { name: NAS posters, path: /artwork, rename: true, pending: Pending }
 ```
 
 **Covers set here** lists what you set from the page; **Remove** puts back the cover from before (the audiobook's image leaves the asset folder and its original returns, with overlays; the ebook's earlier cover is sent back through CWA).
