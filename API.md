@@ -80,5 +80,5 @@ A key works only on `/api/` and can't add or remove connections. A **Calendar ap
 | `POST /api/artwork/dismiss` | `{"pairs": [...], "undo": false}`. |
 | `GET /api/artwork/books?q=`, `GET /api/artwork/images?q=` | Search the books and the source images of the last scan. |
 | `GET /api/artwork/image?src=&rel=&w=` | A source image (a thumbnail `w` pixels wide; `full=1` for the file). `GET /api/artwork/cover/audio/<item id>`, `/cover/ebook/<book id>`: the cover now. |
-| `PUT /api/artwork/sources` | `{"sources": [{"name", "path"}]}`: set `settings.artwork_sources`. |
+| `PUT /api/artwork/sources` | `{"sources": [{"name", "path", "rename"}]}`: set `settings.artwork_sources` (`rename`: rename images to their book when applied, 1.31.0). |
 | `POST /api/ebooks/resolve` | An ebook download waiting for review: `{"hash", "action"}` with `keep`, `retry` or `ignore`. |
