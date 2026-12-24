@@ -78,5 +78,6 @@ Runs happen on a schedule (`settings.schedule`, default 03:00), when the contain
 - [Repository and README](https://github.com/fa11en82/shelfkeeper)
 - Images: [Docker Hub](https://hub.docker.com/r/fa11en82/shelfkeeper) and `ghcr.io/fa11en82/shelfkeeper` (see [Docker image](Docker-Image))
 - [Report a problem](https://github.com/fa11en82/shelfkeeper/issues)
+- Questions, or just to say hi: [#repo-chat](https://discord.gg/bEDxMuupYX) on Discord
 - Questions, or just to say hi: find me on Discord, [fa11en82](https://discord.com/users/495083764758872064)
 - [Licenses](Licenses): MIT, plus the libraries' own licenses
