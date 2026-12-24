@@ -27,7 +27,10 @@ reports it and the file is a track of a book in the library, or it's gone from t
 deleted), a follow-up says so. A file still unreadable after 30 days is no longer followed. Reading the log needs an
 **admin** API key (the key shelfkeeper uses for everything else); with another key the check logs a warning and stays
 off. The first run after the update only learns what's in the log, without notifying. Files are kept in `state.json`
-under `scan_watch`. Fixing the file is up to you (for example remux it with ffmpeg); shelfkeeper doesn't touch it.
+under `scan_watch`. Fixing the file is up to you (for example remux it with ffmpeg); shelfkeeper doesn't touch it. Files that aren't there any more aren't reported (1.34.0): the original files of a book
+shelfkeeper merged (ABS may log them as "No such file or directory" while it rescans), and any file ABS reports
+that way whose library folder is there but the file isn't (moved or renamed). Reports like that from before the
+update are dropped quietly.
 
 **Agents** (the ones the *arr apps and Seerr offer, plus Apprise). Required settings in bold:
 

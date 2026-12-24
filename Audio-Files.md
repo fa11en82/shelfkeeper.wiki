@@ -53,6 +53,10 @@ How it works:
 - **Checked by ABS too.** After the merge, ABS must see exactly one audio file, and its length must match the
   originals (within 0.5%, at least 5 seconds). Otherwise the book is logged as an error (and sent as an `error`
   notification) and not tried again for `retry_failed_days`.
+- **Merge watch list** (1.34.0). A book whose merge failed goes on the merge watch list (Statistics → shelfkeeper:
+  book, when, how many tries, why). Every run looks at the list first: a book that ABS now shows as one audio file was
+  merged after all (usually ABS's rescan was still running when the merge was checked) and is cleared from the list;
+  the others are tried again before any new book once `retry_failed_days` has passed.
 - **Originals with `abs`:** ABS moves them into its `metadata/cache/items/<item id>` folder and keeps them there
   until you purge ABS's cache (**Settings → Purge cache**). With many books that's a second copy of all of them on
   the disk ABS's metadata is on: check a few merged books, then purge.
